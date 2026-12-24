@@ -1,9 +1,12 @@
-import AnnouncementsLayoutClient from "./layout-client";
+import { SiteNav } from "@/components/nav/site-nav";
 
-export default function AnnouncementsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <AnnouncementsLayoutClient>{children}</AnnouncementsLayoutClient>;
+export default function AnnouncementsLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <SiteNav />
+      <main id="content" className="page">
+        {children}
+      </main>
+    </>
+  );
 }

@@ -4,7 +4,7 @@ export const runtime = "edge";
 
 export async function GET(request: NextRequest) {
   const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
-  const defaultImage = `${baseUrl}/OG/Murasame_25-10-9.jpg`;
+  const defaultImage = `${baseUrl}/share/news.jpg`;
 
   try {
     const { searchParams } = new URL(request.url);

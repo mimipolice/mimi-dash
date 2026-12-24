@@ -1,33 +1,24 @@
-import { Metadata } from "next";
-import AnnouncementsPageClient from "./page-client";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { NewsList } from "@/components/news/news-list";
+import { NEWS_TITLE, SHARE_NEWS } from "@/lib/share";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
-
+export function generateMetadata(): Metadata {
+  const description = "查看 Mimidactyl 的最新公告和更新資訊";
   return {
-    title: "公告 | Mimidactyl",
-    description: "查看 Mimidactyl 的最新公告和更新資訊",
-    openGraph: {
-      title: "公告 | Mimidactyl",
-      description: "查看 Mimidactyl 的最新公告和更新資訊",
-      type: "website",
-      images: [
-        {
-          url: `${baseUrl}/api/og/announcements`,
-          width: 1200,
-          height: 630,
-          alt: "Mimidactyl 公告",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "公告 | Mimidactyl",
-      description: "查看 Mimidactyl 的最新公告和更新資訊",
-    },
+    title: NEWS_TITLE,
+    description,
+    openGraph: { title: NEWS_TITLE, description, type: "website", images: [SHARE_NEWS] },
+    twitter: { card: "summary_large_image", title: NEWS_TITLE, description, images: [SHARE_NEWS] },
   };
 }
 
-export default function AnnouncementsPage() {
-  return <AnnouncementsPageClient />;
+export default async function AnnouncementsPage() {
+  const t = await getTranslations("news");
+  return (
+    <>
+      <h1 className="unseen">{t("title")}</h1>
+      <NewsList home={NEWS_TITLE} />
+    </>
+  );
 }

@@ -1,5 +1,7 @@
 import { Metadata } from "next";
-import AnnouncementsPageClient from "../page-client";
+import { getTranslations } from "next-intl/server";
+import { NewsList } from "@/components/news/news-list";
+import { NEWS_TITLE } from "@/lib/share";
 
 // 強制動態渲染
 export const dynamic = "force-dynamic";
@@ -181,7 +183,13 @@ export async function generateMetadata({
   }
 }
 
-export default function AnnouncementPage() {
+export default async function AnnouncementPage() {
   // 直接渲染公告列表頁面，客戶端會自動展開對應的公告
-  return <AnnouncementsPageClient />;
+  const t = await getTranslations("news");
+  return (
+    <>
+      <h1 className="unseen">{t("title")}</h1>
+      <NewsList home={NEWS_TITLE} />
+    </>
+  );
 }
