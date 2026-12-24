@@ -46,7 +46,7 @@ https://your-domain.com/announcements/123
 
 圖片優先順序：
 1. **後端上傳的圖片** - 如果公告有 `image_url`，直接使用
-2. **預設 OG 圖片** - 使用 `/public/OG/Murasame_25-10-9.jpg`
+2. **預設 OG 圖片** - 使用 `/public/share/news.jpg`
 3. **錯誤回退** - 發生錯誤時也返回預設圖片
 
 這樣設計的好處：

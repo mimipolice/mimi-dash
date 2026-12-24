@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "edge";
 
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
 
     if (!id) {
       console.error("[OG] Missing announcement ID");
-      return Response.redirect(defaultImage, 302);
+      return NextResponse.redirect(defaultImage, 302);
     }
 
     console.log(`[OG] Fetching announcement ${id}`);
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
 
     if (!backendUrl || !apiKey) {
       console.error("[OG] Missing BACKEND_API_URL or BACKEND_API_KEY");
-      return Response.redirect(defaultImage, 302);
+      return NextResponse.redirect(defaultImage, 302);
     }
 
     console.log(`[OG] Fetching from ${backendUrl}/api/announcements`);
@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
 
     if (!response.ok) {
       console.error(`[OG] Failed to fetch announcements: ${response.status}`);
-      return Response.redirect(defaultImage, 302);
+      return NextResponse.redirect(defaultImage, 302);
     }
 
     const data = await response.json();
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
         typeof data,
         JSON.stringify(data).substring(0, 200)
       );
-      return Response.redirect(defaultImage, 302);
+      return NextResponse.redirect(defaultImage, 302);
     }
 
     console.log(`[OG] Found ${announcements.length} announcements`);
@@ -67,7 +67,7 @@ export async function GET(request: NextRequest) {
 
     if (!announcement) {
       console.warn(`[OG] Announcement ${id} not found in list`);
-      return Response.redirect(defaultImage, 302);
+      return NextResponse.redirect(defaultImage, 302);
     }
 
     console.log(
@@ -89,18 +89,18 @@ export async function GET(request: NextRequest) {
         console.log(
           `[OG] Image is WebP format, using default image instead: ${imageUrl}`
         );
-        return Response.redirect(defaultImage, 302);
+        return NextResponse.redirect(defaultImage, 302);
       }
 
       console.log(`[OG] Using announcement image: ${imageUrl}`);
-      return Response.redirect(imageUrl, 302);
+      return NextResponse.redirect(imageUrl, 302);
     }
 
     // 沒有圖片時使用預設圖片
     console.log(`[OG] No image, using default`);
-    return Response.redirect(defaultImage, 302);
+    return NextResponse.redirect(defaultImage, 302);
   } catch (error) {
     console.error("[OG] Error generating OG image:", error);
-    return Response.redirect(defaultImage, 302);
+    return NextResponse.redirect(defaultImage, 302);
   }
 }
