@@ -1,3 +1,21 @@
+/** The picture on the card of the front page. One file and this entry are all there is to change. */
+export interface CardPicture {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** "figure": cut out, stands in front of the foil. "full": a whole picture, printed on the card. */
+  fit: "figure" | "full";
+}
+
+const cardPicture: CardPicture | null = {
+  src: "/images/card/oiran.webp",
+  width: 2400,
+  height: 3293,
+  alt: "月岡芳年《風俗三十二相》：しなやかさう",
+  fit: "figure",
+};
+
 const appConfig = {
   metadata: {
     title: "MimiDLC",
@@ -11,14 +29,17 @@ const appConfig = {
       siteName: "MimiDLC",
       images: [
         {
-          url: "/images/bg/home.jpg",
+          url: "/share/home.jpg",
           width: 1200,
           height: 630,
+          alt: "米米警察",
         },
       ],
       type: "website",
     },
   },
+  cardPicture: cardPicture as CardPicture | null,
+  sourceUrl: "https://github.com/SHD-Development/lolidactyl",
   limit: {
     cpu: {
       min: 5,
