@@ -1,568 +1,291 @@
 {
-  "appName": "MimiDLC",
   "common": {
+    "loading": "读取中",
+    "failed": "读不到数据",
+    "retry": "再试一次",
+    "cancel": "取消",
+    "close": "关闭",
+    "language": "语言",
     "droplets": "油幣",
-    "languages": "语言",
+    "skip": "跳到内容"
+  },
+  "nav": {
+    "home": "首页",
+    "cards": "我的牌",
+    "redeem": "兑换代码",
+    "transfer": "转账",
+    "announcements": "公告",
+    "docs": "文档",
+    "admin": "管理",
     "login": "登录",
     "logout": "登出",
-    "resources": "资源",
-    "dashboard": "仪表板"
-  },
-  "landing": {
-    "nav": {
-      "features": "功能特色",
-      "pricing": "价格方案",
-      "contact": "联系我们",
-      "getStarted": "检视旧版界面🦊"
-    },
-    "hero": {
-      "title": "重新想象「 婆 」",
-      "subtitle": "米米警察提供酷酷的抽婆&强大的经济系统，以及活跃的支援社群。",
-      "cta": "立即开始",
-      "inviteAmamiyaBot": "邀请 米米DLC",
-      "inviteMimiBot": "邀请 米米警察"
-    },
-    "features": {
-      "title": "丰富功能，满足您的需求",
-      "subtitle": "我们提供全方位的解决方案",
-      "security": {
-        "title": "安全",
-        "description": "我们不会偷啃您的 Token"
-      },
-      "performance": {
-        "title": "性能",
-        "description": "高性能服务器，确保您的网站快速稳定运行"
-      },
-      "global": {
-        "title": "语言",
-        "description": "我们支持多种语言"
-      },
-      "scalable": {
-        "title": "弹性",
-        "description": "根据需求调整资源配置"
-      },
-      "backup": {
-        "title": "备份",
-        "description": "备份您的数据，支持还原功能"
-      },
-      "support": {
-        "title": "支持",
-        "description": "支持团队在 Discord 等着您"
-      }
-    },
-    "testimonials": {
-      "title": "客户评价",
-      "subtitle": "看看我们的客户怎么说",
-      "tCount": "3",
-      "t": {
-        "1": {
-          "quote": "喵？",
-          "name": "Honkomagake",
-          "title": "可爱小男娘"
-        },
-        "2": {
-          "quote": "去了 /////////",
-          "name": "RynoTheCatgirl",
-          "title": "资深猫娘"
-        },
-        "3": {
-          "quote": ":BongoYes:",
-          "name": "Aquatf",
-          "title": "osu! #1 Player / maimai DX w6"
-        }
-      }
-    },
-    "cta": {
-      "title": "准备好开始了吗？",
-      "subtitle": "加入数千位满意客户的行列，体验 MimiDLC 的卓越服务",
-      "button": "加入"
-    },
-    "footer": {
-      "description": "MimiDLC 致力于提供最可爱的机器人体验，快点喵喵叫！",
-      "company": "公司",
-      "about": "关于我们",
-      "careers": "职业机会",
-      "contact": "联系我们",
-      "support": "支持",
-      "help": "帮助中心",
-      "docs": "文档",
-      "status": "服务状态",
-      "rights": "保留所有权利"
-    }
-  },
-  "dashboard": {
-    "breadcrumbs": "索引",
-    "additionalResources": "其他资源",
-    "balance-history": {
-      "title": "余额历史",
-      "fetch-error": "获取余额历史失败。",
-      "no-records": "找不到任何记录。"
-    },
-    "manage": {
-      "title": "管理",
-      "users": "用户",
-      "my-profile": "个人资料"
-    },
-    "gacha-stats": {
-      "title": "抽卡统计",
-      "loading": "正在加载统计数据...",
-      "basic_stats": {
-        "total_draws": "抽卡次数",
-        "unique_cards": "不同卡片",
-        "new_cards": "新卡次数",
-        "wish_hits": "许愿命中"
-      },
-      "rarity_distribution": {
-        "title": "稀有度分布"
-      },
-      "pool_distribution": {
-        "title": "卡池分布",
-        "pools": {
-          "ua": "UNION ARENA卡池",
-          "vd": "情人节卡池",
-          "sve": "Shadowverse Evolve卡池",
-          "main": "主卡池",
-          "ongeki": "音击卡池",
-          "summer": "泳装卡池",
-          "wixoss": "WIXOSS卡池",
-          "special": "典藏卡池",
-          "hololive": "Hololive卡池",
-          "special_maid": "典藏女仆卡池"
-        }
-      },
-      "luck_analysis": {
-        "title": "运气分析",
-        "avg_top_tier_draw": "平均出顶级卡",
-        "longest_drought": "最长干旱",
-        "luck_index": "运气指数",
-        "avg_top_tier_draw_value": "{value} 抽",
-        "longest_drought_value": "{value} 抽",
-        "moods": {
-          "never_luck": "从未出货",
-          "super_emperor": "超级欧皇",
-          "emperor": "欧皇",
-          "lucky": "小欧",
-          "normal": "平民",
-          "unlucky": "小非",
-          "very_unlucky": "非酋",
-          "super_unlucky": "超级非酋"
-        }
-      },
-      "server_comparison": {
-        "title": "全服比较 (每小时更新)",
-        "top_tier_rate": "顶级卡出率",
-        "user_top_tier_rate": "你的顶级卡率",
-        "total_draws_rank": "抽卡次数排名",
-        "top_tier_rate_value": "比全服平均{comparison} {value}% {emoji}",
-        "higher": "高",
-        "lower": "低",
-        "total_draws_rank_value": "全服第 {rank} 名"
-      },
-      "most_drawn": {
-        "title": "最常抽到",
-        "draws": "次"
-      },
-      "hover_for_details": "悬停查看详细信息",
-      "hover_for_preview": "Ciallo～(∠・ω< )⌒☆",
-      "pool_selection": {
-        "placeholder": "选择卡池",
-        "all": "所有卡池"
-      }
-    }
-  },
-  "settings": {
-    "title": "设置",
-    "description": "调整成您喜爱的偏好设置"
-  },
-  "loginForm": {
-    "welcomeBack": "欢迎回来！",
-    "description": "登录以继续使用 MimiDLC",
-    "continueWith": "使用以下方式继续",
-    "comingSoon": "即将推出",
-    "agreement": "使用本服务即表示您同意我们的服务条款及隐私政策。",
-    "agreementPrefix": "使用本服务即表示您同意我们的",
-    "agreementTerms": "服务条款",
-    "agreementAnd": "及",
-    "agreementPrivacy": "隐私政策",
-    "agreementSuffix": "。"
-  },
-  "sidebar": {
-    "dashboard": "仪表板",
-    "home": "首页",
-    "panel": "面板",
-    "docs": "文档",
-    "index": "索引",
-    "servers": "服务器",
-    "create": "创建",
-    "manage": "管理",
-    "users": "用户",
-    "overview": "概览",
-    "droplets": "油幣",
-    "coupons": "兑换代码",
-    "transfer": "转账",
-    "store": "商店",
-    "general": "一般",
-    "resources": "资源",
-    "platform": "平台",
-    "go": "前往",
-    "destination": "跳转至",
-    "admin": "管理",
-    "manage_coupons": "管理优惠码",
-    "announcements": "公告",
-    "manage_announcements": "管理公告",
-    "manage_banners": "管理横幅"
-  },
-  "auth": {
-    "welcomeBack": "欢迎回来！",
-    "error": {
-      "accessDenied": {
-        "title": "拒绝访问",
-        "description": "您可能使用了 VPN / Proxy / Hosting 或是有创立多重账号的行为，这些都是不被我们的条款允许的。",
-        "suggestion": "请联系管理员以获得进一步协助。"
-      },
-      "configuration": {
-        "title": "配置错误",
-        "description": "服务配置出现问题。",
-        "suggestion": "请稍后再试或联系技术支持。"
-      },
-      "verification": {
-        "title": "验证失败",
-        "description": "无法验证您的身份。",
-        "suggestion": "请检查您的网络连接并重试。"
-      },
-      "default": {
-        "title": "登录错误",
-        "description": "登录过程中发生未知错误。",
-        "suggestion": "请稍后再试或联系技术支持。"
-      },
-      "technicalDetails": "技术详情",
-      "errorCode": "错误代码",
-      "retryLogin": "重新登录",
-      "returnHome": "返回首页"
-    }
-  },
-  "userCard": {
-    "title": "用户信息",
-    "unknownUser": "未知用户",
-    "unknownId": "未知",
-    "droplets": "油幣",
-    "dropletsDescription": "您的货币余额",
-    "servers": "服务器",
-    "serversDescription": "您目前拥有的服务器数量",
-    "goToSupportServer": "前往支援服务器",
-    "userId": "Discord ID",
-    "close": "关闭",
-    "copyUserId": "复制 ID",
+    "support": "支援服务器",
+    "copyId": "复制 Discord ID",
     "copied": "已复制",
-    "assets": "资产",
-    "oilTicket": "油票",
-    "oilTicketDescription": "您目前拥有的油票数量",
-    "totalCardValue": "卡片总价值",
-    "totalStockValue": "股票总价值",
-    "statistics": "主要统计",
-    "totalDraw": "总抽卡数",
-    "totalGamePlayed": "总游戏次数",
-    "cardCollectionRate": "卡片收集率"
+    "copyFailed": "没有复制成功"
   },
-  "navUser": {
-    "logout": "登出",
-    "droplets": "油幣",
-    "language": "语言"
+  "home": {
+    "title": "米米警察",
+    "start": "开始",
+    "docs": "文档",
+    "line": "在 Discord 抽婆、买股票",
+    "invitePolice": "邀请米米警察",
+    "inviteDlc": "邀请米米 DLC",
+    "slogan": "重新想象「婆」",
+    "about": "米米警察提供酷酷的抽婆和强大的经济系统，以及活跃的支援社群。",
+    "f1": "我们不会偷啃您的 Token",
+    "f2": "我们支持多种语言",
+    "f3": "快速致富，快速破产",
+    "f4": "支持团队在 Discord 等着您",
+    "reviews": "客户评价",
+    "meow": "快点喵喵叫！",
+    "footer": "MimiDLC 致力于提供最可爱的机器人体验",
+    "old": "旧版界面",
+    "source": "Lolidactyl 源代码",
+    "rights": "保留所有权利"
   },
-  "adCard": {
-    "title": "推荐服务",
-    "learnMore": "了解更多",
-    "advertisement": "广告",
-    "clickToViewMore": "点击查看更多",
-    "goToView": "前往查看",
-    "close": "关闭"
-  },
-  "coupons": {
-    "breadcrumbs": "兑换代码",
-    "title": "兑换代码",
-    "description": "输入兑换代码以兑换",
-    "form": {
-      "label": "兑换代码",
-      "placeholder": "请输入您的兑换代码",
-      "submit": "兑换"
+  "reviews": {
+    "1": {
+      "quote": "喵？",
+      "name": "Honkomagake",
+      "title": "可爱小男娘"
     },
-    "success": {
-      "title": "兑换代码成功！",
-      "description": "您已成功兑换代码",
-      "rewardReceived": "获得奖励",
-      "currentBalance": "当前余额",
-      "droplets": "油幣"
+    "2": {
+      "quote": "去了 /////////",
+      "name": "RynoTheCatgirl",
+      "title": "资深猫娘"
     },
-    "errors": {
-      "alreadyUsed": "该兑换代码已被兑换过",
-      "notFound": "无效的兑换代码",
-      "limitReached": "该兑换代码已被兑换完毕",
-      "redeemFailed": "兑换兑换代码失败"
+    "3": {
+      "quote": ":BongoYes:",
+      "name": "Aquatf",
+      "title": "osu! #1 Player / maimai DX w6"
     }
+  },
+  "cards": {
+    "empty": "还没抽过卡",
+    "emptyPool": "这个卡池还没抽过",
+    "emptyLine": "到 Discord 抽第一张",
+    "drew": "抽了 {n} 张",
+    "average": "平均每 {n} 抽一张顶级卡",
+    "drought": "最久 {n} 抽没出",
+    "deck": "抽到的卡，稀有的在前面",
+    "pool": "卡池",
+    "allPools": "所有卡池",
+    "rarity": "稀有度",
+    "unknown": "未知",
+    "unique": "不同卡片",
+    "fresh": "新卡",
+    "freshShare": "{p} 是新卡",
+    "wish": "许愿命中",
+    "wishShare": "{p} 许愿命中",
+    "luck": "运气",
+    "luckIndex": "运气指数 {n}",
+    "myRate": "顶级卡出率 {p}",
+    "above": "比全服平均高 {p}",
+    "below": "比全服平均低 {p}",
+    "same": "和全服平均一样",
+    "rank": "抽卡次数全服第 {n} 名",
+    "hourly": "每小时更新",
+    "most": "最常抽到",
+    "times": "{n} 次",
+    "assets": "资产",
+    "tickets": "油票",
+    "cardValue": "卡片总价值",
+    "stockValue": "股票总价值",
+    "games": "游戏次数",
+    "collection": "卡片收集率",
+    "history": "余额历史",
+    "historyEmpty": "还没有任何变动",
+    "historyFailed": "读不到余额历史",
+    "older": "更早的",
+    "newer": "更新的",
+    "after": "变动后的余额"
+  },
+  "pools": {
+    "main": "主卡池",
+    "special": "典藏卡池",
+    "special_maid": "典藏女仆卡池",
+    "summer": "泳装卡池",
+    "vd": "情人节卡池",
+    "hololive": "Hololive 卡池",
+    "ongeki": "音击卡池",
+    "ua": "UNION ARENA 卡池",
+    "sve": "Shadowverse Evolve 卡池",
+    "wixoss": "WIXOSS 卡池"
+  },
+  "moods": {
+    "never_luck": "从未出货",
+    "super_emperor": "超级欧皇",
+    "emperor": "欧皇",
+    "lucky": "小欧",
+    "normal": "平民",
+    "unlucky": "小非",
+    "very_unlucky": "非酋",
+    "super_unlucky": "超级非酋"
+  },
+  "redeem": {
+    "title": "兑换代码",
+    "submit": "兑换",
+    "busy": "兑换中",
+    "balance": "余额 {n} 油幣",
+    "again": "再兑换一个",
+    "empty": "先输入代码",
+    "failed": "兑换代码失败"
   },
   "transfer": {
-    "breadcrumbs": "转账",
     "title": "转账油幣",
-    "description": "将您的油幣转账给其他用户",
-    "form": {
-      "processing": "处理中...",
-      "recipientLabel": "收款人 Discord ID",
-      "recipientPlaceholder": "输入 Discord ID",
-      "amountLabel": "金额",
-      "amountPlaceholder": "输入转账金额",
-      "submit": "转账",
-      "feeNotice": "转账将收取 3% 手续费。"
-    },
-    "success": {
-      "title": "转账成功！",
-      "description": "您的油幣已成功转账",
-      "details": "转账详情",
-      "yourBalance": "您的余额",
-      "recipientBalance": "收款人余额",
-      "fee": "手续费",
-      "actualTransfer": "实际收款",
-      "droplets": "油幣",
-      "close": "完成"
-    },
-    "errors": {
-      "receiverNotFound": "找不到收款人",
-      "insufficientBalance": "余额不足",
-      "transferFailed": "转账失败",
-      "invalidAmount": "无效金额",
-      "invalidRecipient": "无效收款人 ID",
-      "amountTooLow": "输入金额低于最低转账金额",
-      "sameUserTransfer": "不能转账给自己",
-      "rateLimitExceeded": "转账请求过于频繁，请稍后再试",
-      "accountTooNew": "您的 Discord 帐户年龄不符合转账要求（需超过 4 个月）",
-      "blacklisted": "您的帐户已被限制转账功能"
-    }
+    "to": "转给",
+    "toField": "收款人 Discord ID",
+    "amount": "金额",
+    "have": "余额 {n}",
+    "fee": "转账收取 3% 手续费",
+    "submit": "转账",
+    "busy": "转账中",
+    "received": "对方收到",
+    "feePaid": "手续费",
+    "yours": "我的余额",
+    "theirs": "收款人余额",
+    "again": "再转一笔",
+    "receiverNotFound": "找不到收款人",
+    "insufficientBalance": "余额不足",
+    "transferFailed": "转账失败",
+    "invalidAmount": "金额要大于 0",
+    "invalidRecipient": "Discord ID 是 17 到 20 位数字",
+    "amountTooLow": "输入金额低于最低转账金额",
+    "sameUserTransfer": "不能转账给自己",
+    "rateLimitExceeded": "转账请求过于频繁，请稍后再试",
+    "accountTooNew": "您的 Discord 帐户年龄不符合转账要求（需超过 4 个月）",
+    "blacklisted": "您的帐户已被限制转账功能"
   },
-  "couponsManagement": {
-    "title": "优惠码管理",
-    "createCoupon": "创建优惠码",
-    "noResults": "没有结果。",
-    "dialog": {
-      "editTitle": "编辑优惠码",
-      "createTitle": "创建优惠码",
-      "editDescription": "编辑您的优惠码详细信息。",
-      "createDescription": "在这里创建新的优惠码。完成后点击保存。",
-      "codeLabel": "代码",
-      "rewardAmountLabel": "油币数量",
-      "usageLimitLabel": "使用限制",
-      "expiresAtLabel": "到期日",
-      "activeLabel": "启用",
-      "saveButton": "保存更改"
+  "login": {
+    "title": "欢迎回来！",
+    "discord": "用 Discord 登录",
+    "agree": "使用本服务即表示您同意我们的<terms>服务条款</terms>及<privacy>隐私政策</privacy>。"
+  },
+  "authError": {
+    "accessDenied": {
+      "title": "拒绝访问",
+      "description": "您可能使用了 VPN、代理服务器或主机商的网络，或是创建了多个账号，这些都不被我们的条款允许。",
+      "suggestion": "请联系管理员以获得进一步协助。"
     },
-    "table": {
-      "codeHeader": "代码",
-      "rewardAmountHeader": "油币数量",
-      "usageLimitHeader": "使用限制",
-      "usedCountHeader": "已使用次数",
-      "expiresAtHeader": "到期日",
-      "createdAtHeader": "创建时间",
-      "updatedAtHeader": "更新时间",
-      "statusHeader": "状态",
-      "actionsLabel": "操作",
-      "editAction": "编辑",
-      "deleteAction": "删除",
-      "usageDetailsAction": "使用详情",
-      "copyTooltip": "点击以复制"
+    "configuration": {
+      "title": "配置错误",
+      "description": "服务配置出现问题。",
+      "suggestion": "请稍后再试或联系技术支持。"
     },
-    "status": {
-      "active": "启用",
-      "inactive": "停用",
-      "permanent": "永久"
+    "verification": {
+      "title": "验证失败",
+      "description": "无法验证您的身份。",
+      "suggestion": "请检查您的网络连接并重试。"
     },
-    "toasts": {
-      "loading": "正在加载优惠码...",
-      "loadSuccess": "优惠码加载成功。",
-      "loadError": "加载优惠码失败。",
-      "updating": "正在更新优惠码...",
-      "creating": "正在创建优惠码...",
-      "updateSuccess": "优惠码更新成功。",
-      "createSuccess": "优惠码创建成功。",
-      "updateError": "更新优惠码失败。",
-      "createError": "创建优惠码失败。",
-      "deleting": "正在删除优惠码...",
-      "deleteSuccess": "优惠码删除成功。",
-      "deleteError": "删除优惠码失败。",
-      "fetchUsageError": "获取优惠码使用情况失败。"
+    "default": {
+      "title": "登录错误",
+      "description": "登录过程中发生未知错误。",
+      "suggestion": "请稍后再试或联系技术支持。"
     },
-    "deleteDialog": {
-      "title": "您确定要这样做吗？",
-      "description": "此操作无法撤销。这将永久删除优惠码：{code}。",
-      "cancel": "取消",
-      "confirm": "确认"
-    },
-    "usageDialog": {
-      "title": "优惠码使用详情",
-      "description": "优惠码的使用统计：{code}",
-      "statisticsTitle": "统计",
-      "totalUsed": "总使用次数",
-      "uniqueUsers": "不重复用户",
-      "remainingUses": "剩余使用次数",
-      "firstUsed": "首次使用",
-      "lastUsed": "最后使用",
-      "usageDetailsTitle": "使用详情",
-      "userIdHeader": "用户 ID",
-      "userNameHeader": "用户名称",
-      "usedAtHeader": "使用时间",
-      "closeButton": "关闭",
-      "loading": "正在加载使用数据...",
-      "noData": "此优惠码暂无使用数据。"
-    },
-    "history": {
-      "title": "历史使用统计",
-      "usage": "使用量",
-      "titleInteractive": "交互式区域图",
-      "description": "显示 {timeRangeText} 的总使用量",
-      "last3Months": "最近 3 个月",
-      "last30Days": "最近 30 天",
-      "last7Days": "最近 7 天",
-      "selectTimeRange": "选择时间范围",
-      "timeRangeText": {
-        "90d": "最近 3 个月",
-        "30d": "最近 30 天",
-        "7d": "最近 7 天"
-      }
-    }
+    "code": "错误代码 {code}",
+    "retry": "重新登录",
+    "home": "回首页"
   },
   "docs": {
-    "title": "文档中心",
-    "subtitle": "重要政策与规范说明",
-    "copyright": "© 2025 MimiDLC - 保留所有权利。",
-    "index": {
-      "title": "文档索引",
-      "subtitle": "浏览所有可用的文档",
-      "loading": "加载中...",
-      "lastUpdated": "最后更新",
-      "readMore": "阅读更多",
-      "backToHome": "返回文档索引",
-      "backToDashboard": "返回仪表板",
-      "searchPlaceholder": "搜索文档...",
-      "noResults": "未找到相关文档",
-      "noResultsHint": "请尝试不同的搜索关键词",
-      "privacy": {
-        "title": "隐私政策",
-        "description": "了解我们如何收集、使用和保护您的个人信息",
-        "updated": "最后更新"
-      },
-      "terms": {
-        "title": "服务条款",
-        "description": "使用我们服务的重要条款和条件",
-        "updated": "最后更新"
-      },
-      "noDocuments": "没有可用的文档"
-    }
+    "title": "文档",
+    "search": "搜索文档",
+    "none": "找不到「{q}」",
+    "updated": "{date} 更新",
+    "empty": "还没有文档"
   },
-  "announcements": {
+  "news": {
     "title": "公告",
-    "subtitle": "最新消息與更新",
-    "backToDashboard": "返回儀表板",
-    "copyright": "© 2025 MimiDLC - 保留所有權利。"
+    "empty": "还没有公告",
+    "views": "{n} 次浏览",
+    "missing": "这则公告不存在",
+    "preview": "预览，只有管理员看得到",
+    "back": "回公告管理",
+    "dismiss": "不再显示这则",
+    "open": "看公告"
   },
-  "announcement": {
-    "title": "新功能上线！",
-    "shortDescription": "我们推出了一系列令人兴奋的新功能，快来看看吧！"
+  "severity": {
+    "info": "信息",
+    "warning": "警告",
+    "alert": "警报"
   },
-  "announcementsManagement": {
-    "title": "公告管理",
-    "createAnnouncement": "创建公告",
-    "noResults": "找不到任何公告。",
-    "dialog": {
-      "editTitle": "编辑公告",
-      "createTitle": "创建公告",
-      "editDescription": "编辑您的公告详细信息。",
-      "createDescription": "在这里创建新的公告。完成后点击保存。",
-      "titleLabel": "标题",
-      "contentLabel": "内容",
-      "severityLabel": "严重性",
-      "publishedAtLabel": "发布于",
-      "shortDescriptionLabel": "简短描述 (用于横幅)",
-      "imageUrlLabel": "图片 URL",
-      "saveButton": "保存更改"
-    },
-    "table": {
-      "titleHeader": "标题",
-      "severityHeader": "严重性",
-      "publishedAtHeader": "发布于",
-      "actionsLabel": "操作",
-      "previewDialogAction": "快速预览",
-      "previewPageAction": "完整预览",
-      "editAction": "编辑",
-      "deleteAction": "删除"
-    },
-    "severities": {
-      "info": "信息",
-      "warning": "警告",
-      "alert": "警报"
-    },
-    "toasts": {
-      "loading": "正在加载公告...",
-      "loadSuccess": "公告加载成功。",
-      "loadError": "加载公告失败。",
-      "updating": "正在更新公告...",
-      "creating": "正在创建公告...",
-      "updateSuccess": "公告更新成功。",
-      "createSuccess": "公告创建成功。",
-      "updateError": "更新公告失败。",
-      "createError": "创建公告失败。",
-      "deleting": "正在删除公告...",
-      "deleteSuccess": "公告删除成功。",
-      "deleteError": "删除公告失败。"
-    }
+  "admin": {
+    "coupons": "兑换代码",
+    "news": "公告",
+    "banners": "横幅",
+    "sortBy": "按{column}排序",
+    "edit": "编辑",
+    "remove": "删除",
+    "save": "保存",
+    "saving": "保存中",
+    "removing": "删除中",
+    "saved": "已保存",
+    "removed": "已删除",
+    "saveFailed": "没有保存成功",
+    "removeFailed": "没有删掉",
+    "removeAsk": "删除「{name}」？",
+    "removeNote": "删掉就回不来了。",
+    "required": "这格要填",
+    "title": "标题",
+    "severity": "重要性",
+    "none": "没有"
   },
-  "bannersManagement": {
-    "title": "横幅管理",
-    "createBanner": "创建横幅",
-    "noResults": "没有结果。",
-    "dialog": {
-      "editTitle": "编辑横幅",
-      "createTitle": "创建横幅",
-      "editDescription": "编辑您的横幅详细信息。",
-      "createDescription": "在这里创建新的横幅。完成后点击保存。",
-      "titleLabel": "标题",
-      "shortDescriptionLabel": "简短描述",
-      "urlLabel": "URL",
-      "severityLabel": "严重性",
-      "displayFromLabel": "显示开始于",
-      "displayUntilLabel": "显示结束于",
-      "saveButton": "保存更改"
-    },
-    "table": {
-      "titleHeader": "标题",
-      "shortDescriptionHeader": "简短描述",
-      "urlHeader": "URL",
-      "severityHeader": "严重性",
-      "displayRangeHeader": "显示范围",
-      "actionsLabel": "操作",
-      "editAction": "编辑",
-      "deleteAction": "删除"
-    },
-    "severities": {
-      "info": "信息",
-      "warning": "警告",
-      "alert": "警报"
-    },
-    "toasts": {
-      "loading": "正在加载横幅...",
-      "loadSuccess": "横幅加载成功。",
-      "loadError": "加载横幅失败。",
-      "updating": "正在更新横幅...",
-      "creating": "正在创建横幅...",
-      "updateSuccess": "横幅更新成功。",
-      "createSuccess": "横幅创建成功。",
-      "updateError": "更新横幅失败。",
-      "createError": "创建横幅失败。",
-      "deleting": "正在删除横幅...",
-      "deleteSuccess": "横幅删除成功。",
-      "deleteError": "删除横幅失败。"
-    },
-    "deleteDialog": {
-      "title": "您确定要这样做吗？",
-      "description": "此操作无法撤销。这将永久删除横幅：{title}。",
-      "cancel": "取消",
-      "confirm": "确认"
-    }
+  "coupons": {
+    "create": "新增代码",
+    "editing": "编辑代码",
+    "empty": "还没有代码",
+    "count": "个代码",
+    "used": "次使用",
+    "paid": "油幣发出",
+    "code": "代码",
+    "reward": "油幣",
+    "limit": "可用次数",
+    "usedOf": "已用",
+    "expires": "到期",
+    "never": "不会到期",
+    "neverHint": "留空就不会到期",
+    "created": "创建",
+    "updated": "更新",
+    "off": "已停用",
+    "expired": "已到期",
+    "spent": "已用完",
+    "active": "启用",
+    "copy": "复制 {code}",
+    "usage": "使用记录",
+    "who": "用户",
+    "when": "时间",
+    "people": "人用过",
+    "left": "次剩余",
+    "first": "第一次 {when}",
+    "last": "最近一次 {when}",
+    "unused": "还没有人用",
+    "chart": "各日创建的代码用了几次",
+    "days": "{n} 天",
+    "day": "{date}：{n} 次"
+  },
+  "newsAdmin": {
+    "create": "新增公告",
+    "editing": "编辑公告",
+    "empty": "还没有公告",
+    "content": "内容",
+    "markdown": "可以用 Markdown",
+    "date": "发布日期",
+    "image": "图片网址",
+    "preview": "预览",
+    "views": "浏览",
+    "later": "{date} 才会公开"
+  },
+  "banners": {
+    "create": "新增横幅",
+    "editing": "编辑横幅",
+    "empty": "还没有横幅",
+    "short": "一句话",
+    "url": "链接",
+    "from": "开始",
+    "until": "结束",
+    "now": "马上",
+    "nowHint": "留空就马上显示",
+    "forever": "一直显示",
+    "foreverHint": "留空就一直显示"
   }
 }

@@ -1,572 +1,291 @@
 {
-  "appName": "MimiDLC",
   "common": {
-    "droplets": "Droplets",
-    "languages": "Languages",
-    "login": "Login",
-    "logout": "Logout",
-    "resources": "Resources",
-    "dashboard": "Dashboard"
-  },
-  "landing": {
-    "nav": {
-      "features": "Features",
-      "pricing": "Pricing",
-      "contact": "Contact",
-      "getStarted": "View Old Version🦊"
-    },
-    "hero": {
-      "title": "Reimagining \"Mimi\"",
-      "subtitle": "MimiDLC provides free hosting services and an active gaming community.",
-      "cta": "Get Started",
-      "inviteAmamiyaBot": "Invite MimiDLC",
-      "inviteMimiBot": "Invite MimiPolice"
-    },
-    "features": {
-      "title": "Rich Features to Meet Your Needs",
-      "subtitle": "We provide comprehensive solutions",
-      "security": {
-        "title": "Security",
-        "description": "We won't steal your tokens"
-      },
-      "performance": {
-        "title": "Performance",
-        "description": "High-performance servers ensuring fast and stable operation"
-      },
-      "global": {
-        "title": "Languages",
-        "description": "We support multiple languages"
-      },
-      "scalable": {
-        "title": "Scalable",
-        "description": "Adjust resource allocation based on needs"
-      },
-      "backup": {
-        "title": "Backup",
-        "description": "Backup your data with restore functionality"
-      },
-      "support": {
-        "title": "Support",
-        "description": "Support team waiting for you on Discord"
-      }
-    },
-    "testimonials": {
-      "title": "Customer Reviews",
-      "subtitle": "See what our customers say",
-      "tCount": "3",
-      "t": {
-        "1": {
-          "quote": "Meow?",
-          "name": "Honkomagake",
-          "title": "Cuty femboy"
-        },
-        "2": {
-          "quote": "Gone /////////",
-          "name": "RynoTheCatgirl",
-          "title": "Senior Cat Girl"
-        },
-        "3": {
-          "quote": ":BongoYes:",
-          "name": "Aquatf",
-          "title": "osu! #1 Player / maimai DX w6"
-        }
-      }
-    },
-    "cta": {
-      "title": "Ready to Get Started?",
-      "subtitle": "Join thousands of satisfied customers and experience MimiDLC's excellent service",
-      "button": "Join"
-    },
-    "footer": {
-      "description": "MimiDLC is dedicated to providing the cutest robot experience, meow now!",
-      "company": "Company",
-      "about": "About Us",
-      "careers": "Careers",
-      "contact": "Contact",
-      "support": "Support",
-      "help": "Help Center",
-      "docs": "Documentation",
-      "status": "Service Status",
-      "rights": "All rights reserved"
-    }
-  },
-  "dashboard": {
-    "breadcrumbs": "Index",
-    "additionalResources": "Additional Resources",
-    "balance-history": {
-      "title": "Balance History",
-      "fetch-error": "Failed to fetch balance history.",
-      "no-records": "No records found."
-    },
-    "manage": {
-      "title": "Manage",
-      "users": "Users",
-      "my-profile": "My Profile"
-    },
-    "gacha-stats": {
-      "title": "Gacha Statistics",
-      "loading": "Loading statistics...",
-      "basic_stats": {
-        "total_draws": "Total Draws",
-        "unique_cards": "Unique Cards",
-        "new_cards": "New Cards",
-        "wish_hits": "Wish Hits"
-      },
-      "rarity_distribution": {
-        "title": "Rarity Distribution"
-      },
-      "pool_distribution": {
-        "title": "Pool Distribution",
-        "pools": {
-          "ua": "UNION ARENA Pool",
-          "vd": "Valentine's Day Pool",
-          "sve": "Shadowverse Evolve Pool",
-          "main": "Main Pool",
-          "ongeki": "Ongeki Pool",
-          "summer": "Summer Pool",
-          "wixoss": "WIXOSS Pool",
-          "special": "Special Collection Pool",
-          "hololive": "Hololive Pool",
-          "special_maid": "Special Maid Pool"
-        }
-      },
-      "luck_analysis": {
-        "title": "Luck Analysis",
-        "avg_top_tier_draw": "Avg. Top-Tier Draw",
-        "longest_drought": "Longest Drought",
-        "luck_index": "Luck Index",
-        "avg_top_tier_draw_value": "{value} draws",
-        "longest_drought_value": "{value} draws",
-        "moods": {
-          "never_luck": "Never Lucky",
-          "super_emperor": "Super Emperor",
-          "emperor": "Emperor",
-          "lucky": "Lucky",
-          "normal": "Normal",
-          "unlucky": "Unlucky",
-          "very_unlucky": "Very Unlucky",
-          "super_unlucky": "Super Unlucky"
-        }
-      },
-      "server_comparison": {
-        "title": "Server Comparison (Hourly)",
-        "top_tier_rate": "Top-Tier Rate",
-        "user_top_tier_rate": "Your Top-Tier Rate",
-        "total_draws_rank": "Total Draws Rank",
-        "top_tier_rate_value": "{comparison} than server avg. by {value}% {emoji}",
-        "higher": "Higher",
-        "lower": "Lower",
-        "total_draws_rank_value": "Ranked #{rank} on server"
-      },
-      "most_drawn": {
-        "title": "Most Drawn",
-        "draws": "draws"
-      },
-      "hover_for_details": "Hover for details",
-      "hover_for_preview": "Ciallo～(∠・ω< )⌒☆",
-      "pool_selection": {
-        "placeholder": "Select a pool",
-        "all": "All Pools"
-      }
-    }
-  },
-  "settings": {
-    "title": "Settings",
-    "description": "Adjust to your preferred settings"
-  },
-  "loginForm": {
-    "welcomeBack": "Welcome Back!",
-    "description": "Login to continue using MimiDLC",
-    "continueWith": "Continue with",
-    "comingSoon": "Coming Soon",
-    "agreement": "By using this service, you agree to our Terms of Service and Privacy Policy.",
-    "agreementPrefix": "By using this service, you agree to our",
-    "agreementTerms": "Terms of Service",
-    "agreementAnd": "and",
-    "agreementPrivacy": "Privacy Policy",
-    "agreementSuffix": "."
-  },
-  "sidebar": {
-    "dashboard": "Dashboard",
-    "home": "Home",
-    "panel": "Panel",
-    "docs": "Documentation",
-    "index": "Index",
-    "servers": "Servers",
-    "create": "Create",
-    "manage": "Manage",
-    "users": "Users",
-    "overview": "Overview",
-    "droplets": "Droplets",
-    "coupons": "Coupons",
-    "transfer": "Transfer",
-    "store": "Store",
-    "general": "General",
-    "resources": "Resources",
-    "platform": "Platform",
-    "go": "Go",
-    "destination": "Go to",
-    "admin": "Admin",
-    "manage_coupons": "Manage Coupons",
-    "announcements": "Announcements",
-    "manage_announcements": "Manage Announcements",
-    "manage_banners": "Manage Banners"
-  },
-  "auth": {
-    "welcomeBack": "Welcome Back!",
-    "error": {
-      "accessDenied": {
-        "title": "Access Denied",
-        "description": "You may be using a VPN / Proxy / Hosting or have created multiple accounts, which are not allowed by our terms.",
-        "suggestion": "Please contact the administrator for further assistance."
-      },
-      "configuration": {
-        "title": "Configuration Error",
-        "description": "There is a problem with the service configuration.",
-        "suggestion": "Please try again later or contact technical support."
-      },
-      "verification": {
-        "title": "Verification Failed",
-        "description": "Unable to verify your identity.",
-        "suggestion": "Please check your network connection and try again."
-      },
-      "default": {
-        "title": "Login Error",
-        "description": "An unknown error occurred during the login process.",
-        "suggestion": "Please try again later or contact technical support."
-      },
-      "technicalDetails": "Technical Details",
-      "errorCode": "Error Code",
-      "retryLogin": "Retry Login",
-      "returnHome": "Return Home"
-    }
-  },
-  "userCard": {
-    "title": "User Information",
-    "unknownUser": "Unknown User",
-    "unknownId": "Unknown",
-    "droplets": "Droplets",
-    "dropletsDescription": "Your currency balance",
-    "servers": "Servers",
-    "serversDescription": "Number of servers you currently own",
-    "goToSupportServer": "Go to Support Server",
-    "userId": "User ID",
+    "loading": "Loading",
+    "failed": "Could not load this",
+    "retry": "Try again",
+    "cancel": "Cancel",
     "close": "Close",
-    "copyUserId": "Copy ID",
-    "copied": "Copied",
-    "assets": "Assets",
-    "oilTicket": "Oil Ticket",
-    "oilTicketDescription": "Number of oil tickets you currently own",
-    "totalCardValue": "Total Card Value",
-    "totalStockValue": "Total Stock Value",
-    "statistics": "Main Statistics",
-    "totalDraw": "Total Draws",
-    "totalGamePlayed": "Total Games Played",
-    "cardCollectionRate": "Card Collection Rate"
-  },
-  "navUser": {
-    "logout": "Log out",
+    "language": "Language",
     "droplets": "Droplets",
-    "language": "Language"
+    "skip": "Skip to content"
   },
-  "adCard": {
-    "title": "Recommended Services",
-    "learnMore": "Learn More",
-    "advertisement": "Advertisement",
-    "clickToViewMore": "Click to view more",
-    "goToView": "Go to view",
-    "close": "Close"
+  "nav": {
+    "home": "Home",
+    "cards": "My cards",
+    "redeem": "Redeem",
+    "transfer": "Transfer",
+    "announcements": "News",
+    "docs": "Docs",
+    "admin": "Admin",
+    "login": "Log in",
+    "logout": "Log out",
+    "support": "Support server",
+    "copyId": "Copy Discord ID",
+    "copied": "Copied",
+    "copyFailed": "Could not copy"
   },
-  "coupons": {
-    "breadcrumbs": "Coupons",
-    "title": "Redeem Coupon",
-    "description": "Enter a coupon code to redeem rewards",
-    "form": {
-      "label": "Coupon Code",
-      "placeholder": "Enter your coupon code",
-      "submit": "Redeem"
+  "home": {
+    "title": "Mimi Police",
+    "start": "Start",
+    "docs": "Docs",
+    "line": "Draw your waifu and play the stock market on Discord",
+    "invitePolice": "Invite Mimi Police",
+    "inviteDlc": "Invite Mimi DLC",
+    "slogan": "Reimagining “Mimi”",
+    "about": "Mimi Police brings a cool card draw, a strong economy and an active support community.",
+    "f1": "We won't steal your tokens",
+    "f2": "We support multiple languages",
+    "f3": "Get rich fast, go broke fast",
+    "f4": "The support team is waiting on Discord",
+    "reviews": "Customer reviews",
+    "meow": "Meow now!",
+    "footer": "MimiDLC is dedicated to the cutest robot experience",
+    "old": "Old version",
+    "source": "Lolidactyl source",
+    "rights": "All rights reserved"
+  },
+  "reviews": {
+    "1": {
+      "quote": "Meow?",
+      "name": "Honkomagake",
+      "title": "Cuty femboy"
     },
-    "success": {
-      "title": "Coupon Redeemed Successfully!",
-      "description": "You have successfully redeemed the coupon code",
-      "rewardReceived": "Reward Received",
-      "currentBalance": "Current Balance",
-      "droplets": "Droplets"
+    "2": {
+      "quote": "Gone /////////",
+      "name": "RynoTheCatgirl",
+      "title": "Senior Cat Girl"
     },
-    "errors": {
-      "alreadyUsed": "This coupon has already been redeemed",
-      "notFound": "Invalid coupon code",
-      "limitReached": "This coupon has reached its usage limit",
-      "redeemFailed": "Failed to redeem coupon"
+    "3": {
+      "quote": ":BongoYes:",
+      "name": "Aquatf",
+      "title": "osu! #1 Player / maimai DX w6"
     }
+  },
+  "cards": {
+    "empty": "No cards drawn yet",
+    "emptyPool": "Nothing drawn from this pool yet",
+    "emptyLine": "Draw your first card on Discord",
+    "drew": "{n} cards drawn",
+    "average": "A top card every {n} draws",
+    "drought": "Longest wait {n}",
+    "deck": "Your cards, the rarest in front",
+    "pool": "Pool",
+    "allPools": "All pools",
+    "rarity": "Rarity",
+    "unknown": "Unknown",
+    "unique": "Unique cards",
+    "fresh": "New cards",
+    "freshShare": "{p} were new",
+    "wish": "Wishes hit",
+    "wishShare": "{p} hit a wish",
+    "luck": "Luck",
+    "luckIndex": "Luck index {n}",
+    "myRate": "Top card rate {p}",
+    "above": "{p} above the server average",
+    "below": "{p} below the server average",
+    "same": "Same as the server average",
+    "rank": "Number {n} on the server by draws",
+    "hourly": "Updated hourly",
+    "most": "Drawn most often",
+    "times": "{n} times",
+    "assets": "Assets",
+    "tickets": "Oil tickets",
+    "cardValue": "Value of all cards",
+    "stockValue": "Value of all stocks",
+    "games": "Games played",
+    "collection": "Collection",
+    "history": "Balance history",
+    "historyEmpty": "No changes yet",
+    "historyFailed": "Could not load the balance history",
+    "older": "Older",
+    "newer": "Newer",
+    "after": "Balance after the change"
+  },
+  "pools": {
+    "main": "Main",
+    "special": "Special collection",
+    "special_maid": "Special maid",
+    "summer": "Summer",
+    "vd": "Valentine’s Day",
+    "hololive": "Hololive",
+    "ongeki": "Ongeki",
+    "ua": "UNION ARENA",
+    "sve": "Shadowverse Evolve",
+    "wixoss": "WIXOSS"
+  },
+  "moods": {
+    "never_luck": "Never Lucky",
+    "super_emperor": "Super Emperor",
+    "emperor": "Emperor",
+    "lucky": "Lucky",
+    "normal": "Normal",
+    "unlucky": "Unlucky",
+    "very_unlucky": "Very Unlucky",
+    "super_unlucky": "Super Unlucky"
+  },
+  "redeem": {
+    "title": "Redeem a code",
+    "submit": "Redeem",
+    "busy": "Redeeming",
+    "balance": "Balance {n} droplets",
+    "again": "Redeem another",
+    "empty": "Enter a code first",
+    "failed": "Failed to redeem coupon"
   },
   "transfer": {
-    "breadcrumbs": "Transfer",
-    "title": "Transfer Droplets",
-    "description": "Transfer your droplets to another user",
-    "form": {
-      "processing": "Processing...",
-      "recipientLabel": "Recipient Discord ID",
-      "recipientPlaceholder": "Enter Discord ID",
-      "amountLabel": "Amount",
-      "amountPlaceholder": "Enter amount to transfer",
-      "submit": "Transfer",
-      "feeNotice": "A 3% fee will be charged for the transfer."
-    },
-    "success": {
-      "title": "Transfer Completed Successfully!",
-      "description": "Your droplets have been transferred successfully",
-      "details": "Transfer Details",
-      "yourBalance": "Your Balance",
-      "recipientBalance": "Recipient Balance",
-      "fee": "Transaction Fee",
-      "actualTransfer": "Amount Received",
-      "droplets": "Droplets",
-      "close": "Done"
-    },
-    "errors": {
-      "receiverNotFound": "Recipient not found",
-      "insufficientBalance": "Insufficient balance",
-      "transferFailed": "Transfer failed",
-      "invalidAmount": "Invalid amount",
-      "invalidRecipient": "Invalid recipient ID",
-      "amountTooLow": "Transfer amount is below the minimum transfer amount",
-      "sameUserTransfer": "You cannot transfer droplets to yourself",
-      "rateLimitExceeded": "Too many transfer requests. Please try again later",
-      "accountTooNew": "Your Discord account does not meet the age requirement (must be older than 4 months)",
-      "blacklisted": "Your account has been restricted from making transfers"
-    }
+    "title": "Transfer droplets",
+    "to": "To",
+    "toField": "Recipient Discord ID",
+    "amount": "Amount",
+    "have": "Balance {n}",
+    "fee": "A transfer costs a 3% fee",
+    "submit": "Transfer",
+    "busy": "Sending",
+    "received": "They received",
+    "feePaid": "Fee",
+    "yours": "My balance",
+    "theirs": "Recipient Balance",
+    "again": "Send another",
+    "receiverNotFound": "Recipient not found",
+    "insufficientBalance": "Insufficient balance",
+    "transferFailed": "Transfer failed",
+    "invalidAmount": "The amount must be more than 0",
+    "invalidRecipient": "A Discord ID has 17 to 20 digits",
+    "amountTooLow": "Transfer amount is below the minimum transfer amount",
+    "sameUserTransfer": "You cannot transfer droplets to yourself",
+    "rateLimitExceeded": "Too many transfer requests. Please try again later",
+    "accountTooNew": "Your Discord account does not meet the age requirement (must be older than 4 months)",
+    "blacklisted": "Your account has been restricted from making transfers"
   },
-  "couponsManagement": {
-    "title": "Coupons Management",
-    "createCoupon": "Create Coupon",
-    "noResults": "No results.",
-    "dialog": {
-      "editTitle": "Edit Coupon",
-      "createTitle": "Create Coupon",
-      "editDescription": "Edit the details of your coupon.",
-      "createDescription": "Create a new coupon here. Click save when you are done.",
-      "codeLabel": "Code",
-      "rewardAmountLabel": "Reward Amount",
-      "usageLimitLabel": "Usage Limit",
-      "expiresAtLabel": "Expires At",
-      "activeLabel": "Active",
-      "saveButton": "Save changes"
+  "login": {
+    "title": "Welcome back!",
+    "discord": "Log in with Discord",
+    "agree": "By using this service, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
+  },
+  "authError": {
+    "accessDenied": {
+      "title": "Access denied",
+      "description": "You may be using a VPN, a proxy or a hosting network, or have made several accounts. Our terms do not allow this.",
+      "suggestion": "Please contact the administrator for further assistance."
     },
-    "table": {
-      "codeHeader": "Code",
-      "rewardAmountHeader": "Reward Amount",
-      "usageLimitHeader": "Usage Limit",
-      "usedCountHeader": "Used Count",
-      "expiresAtHeader": "Expires At",
-      "createdAtHeader": "Created At",
-      "updatedAtHeader": "Updated At",
-      "statusHeader": "Status",
-      "actionsLabel": "Actions",
-      "editAction": "Edit",
-      "deleteAction": "Delete",
-      "usageDetailsAction": "Usage Details",
-      "copyTooltip": "Click to copy"
+    "configuration": {
+      "title": "Configuration error",
+      "description": "There is a problem with the service configuration.",
+      "suggestion": "Please try again later or contact technical support."
     },
-    "status": {
-      "active": "Active",
-      "inactive": "Inactive",
-      "permanent": "Permanent"
+    "verification": {
+      "title": "Verification failed",
+      "description": "Unable to verify your identity.",
+      "suggestion": "Please check your network connection and try again."
     },
-    "toasts": {
-      "loading": "Loading coupons...",
-      "loadSuccess": "Coupons loaded successfully.",
-      "loadError": "Failed to load coupons.",
-      "updating": "Updating coupon...",
-      "creating": "Creating coupon...",
-      "updateSuccess": "Coupon updated successfully.",
-      "createSuccess": "Coupon created successfully.",
-      "updateError": "Failed to update coupon.",
-      "createError": "Failed to create coupon.",
-      "deleting": "Deleting coupon...",
-      "deleteSuccess": "Coupon deleted successfully.",
-      "deleteError": "Failed to delete coupon.",
-      "fetchUsageError": "Failed to fetch coupon usage."
+    "default": {
+      "title": "Login error",
+      "description": "An unknown error occurred during the login process.",
+      "suggestion": "Please try again later or contact technical support."
     },
-    "deleteDialog": {
-      "title": "Are you absolutely sure?",
-      "description": "This action cannot be undone. This will permanently delete the coupon code: {code}.",
-      "cancel": "Cancel",
-      "confirm": "Confirm"
-    },
-    "usageDialog": {
-      "title": "Coupon Usage Details",
-      "description": "Usage statistics for coupon code: {code}",
-      "statisticsTitle": "Statistics",
-      "totalUsed": "Total Used",
-      "uniqueUsers": "Unique Users",
-      "remainingUses": "Remaining Uses",
-      "firstUsed": "First Used",
-      "lastUsed": "Last Used",
-      "usageDetailsTitle": "Usage Details",
-      "userIdHeader": "User ID",
-      "userNameHeader": "User Name",
-      "usedAtHeader": "Used At",
-      "closeButton": "Close",
-      "loading": "Loading usage data...",
-      "noData": "No usage data available for this coupon."
-    },
-    "history": {
-      "title": "Usage History",
-      "usage": "Usage",
-      "titleInteractive": "Area Chart - Interactive",
-      "description": "Showing total usage for {timeRangeText}",
-      "last3Months": "Last 3 months",
-      "last30Days": "Last 30 days",
-      "last7Days": "Last 7 days",
-      "selectTimeRange": "Select time range",
-      "timeRangeText": {
-        "90d": "the last 3 months",
-        "30d": "the last 30 days",
-        "7d": "the last 7 days"
-      },
-      "announcement": {
-        "title": "New Feature!",
-        "shortDescription": "We've launched a series of exciting new features, come and check them out!"
-      }
-    }
+    "code": "Error code {code}",
+    "retry": "Log in again",
+    "home": "Back to the front page"
   },
   "docs": {
-    "title": "Documentation Center",
-    "subtitle": "Important Policies & Guidelines",
-    "copyright": "© 2025 SHD Cloud - All Rights Reserved.",
-    "index": {
-      "title": "Documentation Index",
-      "subtitle": "Browse all available documentation",
-      "loading": "Loading...",
-      "lastUpdated": "Last updated",
-      "readMore": "Read More",
-      "backToHome": "Back to Docs",
-      "backToDashboard": "Back to Dashboard",
-      "searchPlaceholder": "Search documents...",
-      "noResults": "No documents found",
-      "noResultsHint": "Try different search keywords",
-      "privacy": {
-        "title": "Privacy Policy",
-        "description": "Learn how we collect, use, and protect your personal information",
-        "updated": "Last updated"
-      },
-      "terms": {
-        "title": "Terms of Service",
-        "description": "Important terms and conditions for using our services",
-        "updated": "Last updated"
-      },
-      "noDocuments": "No documents available"
-    }
+    "title": "Docs",
+    "search": "Search the docs",
+    "none": "Nothing found for “{q}”",
+    "updated": "Updated {date}",
+    "empty": "No docs yet"
   },
-  "announcements": {
-    "title": "Announcements",
-    "subtitle": "Latest news and updates",
-    "backToDashboard": "Back to Dashboard",
-    "copyright": "© 2025 SHD Cloud - All Rights Reserved."
+  "news": {
+    "title": "News",
+    "empty": "No news yet",
+    "views": "{n} views",
+    "missing": "This announcement does not exist",
+    "preview": "Preview, only admins can see this",
+    "back": "Back to managing news",
+    "dismiss": "Hide this one",
+    "open": "Read it"
   },
-  "announcement": {
-    "title": "New Feature!",
-    "shortDescription": "We've launched a series of exciting new features, come and check them out!"
+  "severity": {
+    "info": "Info",
+    "warning": "Warning",
+    "alert": "Alert"
   },
-  "announcementsManagement": {
-    "title": "Announcements Management",
-    "createAnnouncement": "Create Announcement",
-    "noResults": "No announcements found.",
-    "dialog": {
-      "editTitle": "Edit Announcement",
-      "createTitle": "Create Announcement",
-      "editDescription": "Edit the details of your announcement.",
-      "createDescription": "Create a new announcement here. Click save when you are done.",
-      "titleLabel": "Title",
-      "contentLabel": "Content",
-      "severityLabel": "Severity",
-      "publishedAtLabel": "Published At",
-      "shortDescriptionLabel": "Short Description (for Banner)",
-      "imageUrlLabel": "Image URL",
-      "saveButton": "Save changes"
-    },
-    "table": {
-      "titleHeader": "Title",
-      "severityHeader": "Severity",
-      "publishedAtHeader": "Published At",
-      "actionsLabel": "Actions",
-      "previewDialogAction": "Quick Preview",
-      "previewPageAction": "Full Preview",
-      "editAction": "Edit",
-      "deleteAction": "Delete"
-    },
-    "severities": {
-      "info": "Info",
-      "warning": "Warning",
-      "alert": "Alert"
-    },
-    "toasts": {
-      "loading": "Loading announcements...",
-      "loadSuccess": "Announcements loaded successfully.",
-      "loadError": "Failed to load announcements.",
-      "updating": "Updating announcement...",
-      "creating": "Creating announcement...",
-      "updateSuccess": "Announcement updated successfully.",
-      "createSuccess": "Announcement created successfully.",
-      "updateError": "Failed to update announcement.",
-      "createError": "Failed to create announcement.",
-      "deleting": "Deleting announcement...",
-      "deleteSuccess": "Announcement deleted successfully.",
-      "deleteError": "Failed to delete announcement."
-    }
+  "admin": {
+    "coupons": "Codes",
+    "news": "News",
+    "banners": "Banners",
+    "sortBy": "Sort by {column}",
+    "edit": "Edit",
+    "remove": "Delete",
+    "save": "Save",
+    "saving": "Saving",
+    "removing": "Deleting",
+    "saved": "Saved",
+    "removed": "Deleted",
+    "saveFailed": "Could not save",
+    "removeFailed": "Could not delete",
+    "removeAsk": "Delete “{name}”?",
+    "removeNote": "This cannot be undone.",
+    "required": "This field is required",
+    "title": "Title",
+    "severity": "Severity",
+    "none": "None"
   },
-  "bannersManagement": {
-    "title": "Banners Management",
-    "createBanner": "Create Banner",
-    "noResults": "No results.",
-    "dialog": {
-      "editTitle": "Edit Banner",
-      "createTitle": "Create Banner",
-      "editDescription": "Edit the details of your banner.",
-      "createDescription": "Create a new banner here. Click save when you are done.",
-      "titleLabel": "Title",
-      "shortDescriptionLabel": "Short Description",
-      "urlLabel": "URL",
-      "severityLabel": "Severity",
-      "displayFromLabel": "Display From",
-      "displayUntilLabel": "Display Until",
-      "saveButton": "Save changes"
-    },
-    "table": {
-      "titleHeader": "Title",
-      "shortDescriptionHeader": "Short Description",
-      "urlHeader": "URL",
-      "severityHeader": "Severity",
-      "displayRangeHeader": "Display Range",
-      "actionsLabel": "Actions",
-      "editAction": "Edit",
-      "deleteAction": "Delete"
-    },
-    "severities": {
-      "info": "Info",
-      "warning": "Warning",
-      "alert": "Alert"
-    },
-    "toasts": {
-      "loading": "Loading banners...",
-      "loadSuccess": "Banners loaded successfully.",
-      "loadError": "Failed to load banners.",
-      "updating": "Updating banner...",
-      "creating": "Creating banner...",
-      "updateSuccess": "Banner updated successfully.",
-      "createSuccess": "Banner created successfully.",
-      "updateError": "Failed to update banner.",
-      "createError": "Failed to create banner.",
-      "deleting": "Deleting banner...",
-      "deleteSuccess": "Banner deleted successfully.",
-      "deleteError": "Failed to delete banner."
-    },
-    "deleteDialog": {
-      "title": "Are you absolutely sure?",
-      "description": "This action cannot be undone. This will permanently delete the banner: {title}.",
-      "cancel": "Cancel",
-      "confirm": "Confirm"
-    }
+  "coupons": {
+    "create": "New code",
+    "editing": "Edit code",
+    "empty": "No codes yet",
+    "count": "codes",
+    "used": "uses",
+    "paid": "droplets given",
+    "code": "Code",
+    "reward": "Droplets",
+    "limit": "Uses allowed",
+    "usedOf": "Used",
+    "expires": "Expires",
+    "never": "Never",
+    "neverHint": "Leave empty to keep it valid",
+    "created": "Created",
+    "updated": "Updated",
+    "off": "Switched off",
+    "expired": "Expired",
+    "spent": "Used up",
+    "active": "Active",
+    "copy": "Copy {code}",
+    "usage": "Usage",
+    "who": "User",
+    "when": "Time",
+    "people": "people",
+    "left": "uses left",
+    "first": "First {when}",
+    "last": "Latest {when}",
+    "unused": "Nobody has used it yet",
+    "chart": "Uses by the day the code was created",
+    "days": "{n} days",
+    "day": "{date}: {n} uses"
+  },
+  "newsAdmin": {
+    "create": "New announcement",
+    "editing": "Edit announcement",
+    "empty": "No announcements yet",
+    "content": "Text",
+    "markdown": "Markdown works",
+    "date": "Published on",
+    "image": "Picture URL",
+    "preview": "Preview",
+    "views": "Views",
+    "later": "Goes public on {date}"
+  },
+  "banners": {
+    "create": "New banner",
+    "editing": "Edit banner",
+    "empty": "No banners yet",
+    "short": "One line",
+    "url": "Link",
+    "from": "From",
+    "until": "Until",
+    "now": "Right away",
+    "nowHint": "Leave empty to start right away",
+    "forever": "Always",
+    "foreverHint": "Leave empty to keep it up"
   }
 }

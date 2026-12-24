@@ -1,0 +1,95 @@
+.bar {
+  position: absolute;
+  z-index: 5;
+  top: 24px;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 32px;
+}
+
+.name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  anchor-name: --account;
+}
+
+.menu {
+  position: absolute;
+  inset: auto;
+  top: 68px;
+  right: var(--pad);
+  min-width: 220px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 20px;
+  background: #1a1a1d;
+  color: #fff;
+}
+
+.menu > * {
+  display: flex;
+  width: 100%;
+}
+
+/* directly under the name, also when a notice pushes the bar down */
+@supports (top: anchor(bottom)) {
+  .menu {
+    position-anchor: --account;
+    top: anchor(bottom) !important;
+    margin-top: 4px;
+  }
+}
+
+.more {
+  display: none !important;
+}
+
+/* on the front page the picture stands where the last words would be */
+@media (max-width: 1365px), (max-aspect-ratio: 4/3) {
+  .bar[data-front] .spare {
+    display: none;
+  }
+
+  .bar[data-front] .more {
+    display: flex !important;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 900px) {
+  .bar {
+    top: 14px;
+  }
+
+  .words {
+    column-gap: 22px;
+  }
+
+  .name {
+    max-width: 96px;
+  }
+
+  .spare {
+    display: none;
+  }
+
+  .menu {
+    top: 58px;
+  }
+
+  .more {
+    display: flex !important;
+    flex-direction: column;
+  }
+}

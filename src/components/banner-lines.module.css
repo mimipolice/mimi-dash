@@ -1,0 +1,26 @@
+.lines {
+  padding: 8px var(--pad) 0;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+}
+
+.line button {
+  margin-left: auto;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.line[data-severity="warning"] .title {
+  color: var(--warn);
+}
+
+.line[data-severity="alert"] .title {
+  color: var(--bad);
+}

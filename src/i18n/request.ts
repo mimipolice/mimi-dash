@@ -1,16 +1,13 @@
 import { getRequestConfig } from "next-intl/server";
-import { cookies } from "next/headers";
-export default getRequestConfig(async () => {
-  const locale = (await cookies()).get("NEXT_LOCALE")?.value || "en";
-  let messages;
-  try {
-    messages = (await import(`../dictionaries/${locale}.json`)).default;
-  } catch (error) {
-    messages = (await import(`../dictionaries/en.json`)).default;
-  }
+import { cookies, headers } from "next/headers";
+import { LOCALE_COOKIE, pickLocale } from "@/lib/locale";
 
+export default getRequestConfig(async () => {
+  const [jar, head] = await Promise.all([cookies(), headers()]);
+  const locale = pickLocale(jar.get(LOCALE_COOKIE)?.value, head.get("accept-language"));
   return {
-    locale: messages ? locale : "en",
-    messages,
+    locale,
+    timeZone: "Asia/Taipei",
+    messages: (await import(`../dictionaries/${locale}.json`)).default,
   };
 });
