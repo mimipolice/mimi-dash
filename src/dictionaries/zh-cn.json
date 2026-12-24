@@ -151,7 +151,7 @@
     "receiverNotFound": "找不到收款人",
     "insufficientBalance": "余额不足",
     "transferFailed": "转账失败",
-    "invalidAmount": "金额要大于 0",
+    "invalidAmount": "金额要是大于 0 的整数",
     "invalidRecipient": "Discord ID 是 17 到 20 位数字",
     "amountTooLow": "输入金额低于最低转账金额",
     "sameUserTransfer": "不能转账给自己",

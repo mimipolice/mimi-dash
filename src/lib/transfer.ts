@@ -1,3 +1,5 @@
+import { isAmount, isDiscordId } from "./input.ts";
+
 /** Which of our own sentences belongs to an answer of the backend; null when there is none. */
 export function transferTrouble(message: string | undefined | null): string | null {
   if (!message) return "transferFailed";
@@ -18,8 +20,7 @@ export function transferTrouble(message: string | undefined | null): string | nu
 /** What is wrong with the two fields before anything is sent. */
 export function checkTransfer(to: string, amount: string): { to?: string; amount?: string } {
   const wrong: { to?: string; amount?: string } = {};
-  if (!/^\d{17,20}$/.test(to.trim())) wrong.to = "invalidRecipient";
-  const n = Number(amount);
-  if (!amount.trim() || !Number.isFinite(n) || n <= 0) wrong.amount = "invalidAmount";
+  if (!isDiscordId(to.trim())) wrong.to = "invalidRecipient";
+  if (!isAmount(Number(amount))) wrong.amount = "invalidAmount";
   return wrong;
 }

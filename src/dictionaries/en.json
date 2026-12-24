@@ -151,7 +151,7 @@
     "receiverNotFound": "Recipient not found",
     "insufficientBalance": "Insufficient balance",
     "transferFailed": "Transfer failed",
-    "invalidAmount": "The amount must be more than 0",
+    "invalidAmount": "The amount has to be a whole number above 0",
     "invalidRecipient": "A Discord ID has 17 to 20 digits",
     "amountTooLow": "Transfer amount is below the minimum transfer amount",
     "sameUserTransfer": "You cannot transfer droplets to yourself",
