@@ -63,7 +63,6 @@ export async function GET(
           {
             success: false,
             error: "Backend returned non-JSON response",
-            details: errorText,
           },
           { status: response.status }
         );
@@ -82,7 +81,6 @@ export async function GET(
       {
         success: false,
         error: "Internal Server Error",
-        details: error.message,
       },
       { status: 500 }
     );

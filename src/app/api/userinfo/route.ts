@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { errorSummary } from "@/lib/error-summary";
 
 export async function GET(request: NextRequest) {
   try {
@@ -37,11 +38,11 @@ export async function GET(request: NextRequest) {
     });
     return NextResponse.json(response.data);
   } catch (error) {
-    console.error("Error fetching user info:", error);
+    console.error("Error fetching user info:", errorSummary(error));
 
     if (axios.isAxiosError(error)) {
       const status = error.response?.status || 500;
-      const message = error.response?.data?.message || error.message;
+      const message = error.response?.data?.message || "No answer";
       return NextResponse.json(
         {
           error: `External API error: ${message}`,

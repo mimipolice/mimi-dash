@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { errorSummary } from "@/lib/error-summary";
 
 export async function POST(request: NextRequest) {
   try {
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
     // Business logic success.
     return NextResponse.json(responseData, { status: response.status });
   } catch (error) {
-    console.error("Error redeeming coupon:", error);
+    console.error("Error redeeming coupon:", errorSummary(error));
 
     if (axios.isAxiosError(error)) {
       // The backend responded with a non-2xx status code.

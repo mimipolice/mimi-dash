@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import axios from "axios";
+import { errorSummary } from "@/lib/error-summary";
 import { auth } from "@/auth";
 import appConfig from "@/config";
 
@@ -75,7 +76,7 @@ export async function GET() {
 
     return NextResponse.json(response.data);
   } catch (error) {
-    console.error("Error fetching servers:", error);
+    console.error("Error fetching servers:", errorSummary(error));
     if (axios.isAxiosError(error)) {
       return NextResponse.json(
         {
@@ -264,7 +265,7 @@ export async function PATCH(request: Request) {
       data: response.data,
     });
   } catch (error) {
-    console.error("Error modifying server:", error);
+    console.error("Error modifying server:", errorSummary(error));
     if (axios.isAxiosError(error)) {
       return NextResponse.json(
         {
