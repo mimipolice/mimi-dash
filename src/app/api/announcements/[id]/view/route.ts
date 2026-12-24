@@ -1,10 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAnnouncementId } from "@/lib/input";
 
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (!isAnnouncementId(id)) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: { message: "Announcement not found", status: 404 },
+      },
+      { status: 404 }
+    );
+  }
   try {
     const response = await fetch(
       `${process.env.BACKEND_API_URL}/api/announcements/${id}/view`,
