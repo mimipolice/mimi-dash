@@ -1,0 +1,85 @@
+/* one thing to type, as large as the screen allows */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vh, 48px);
+}
+
+.form h1 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+.giant {
+  width: 100%;
+  padding: 0 0 0.08em;
+  border: 0;
+  border-bottom: 2px solid rgb(255 255 255 / 0.34);
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-size: clamp(38px, 9vw, 148px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  caret-color: #fff;
+}
+
+.giant::placeholder {
+  color: rgb(255 255 255 / 0.5);
+}
+
+.giant:focus {
+  outline: none;
+  border-bottom-color: #fff;
+}
+
+.giant[aria-invalid="true"] {
+  border-bottom-color: var(--bad);
+}
+
+.id {
+  font-size: clamp(27px, 6.2vw, 96px);
+}
+
+.pair {
+  display: grid;
+  gap: clamp(24px, 4vh, 40px);
+}
+
+.pair label {
+  display: grid;
+  gap: 4px;
+  color: var(--soft);
+  font-size: 20px;
+}
+
+.over {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.message {
+  min-height: 1.5em;
+  font-size: 20px;
+}
+
+.result {
+  font-size: clamp(56px, 13vw, 208px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 40px;
+  font-size: 20px;
+}
+
+.rows dd {
+  font-weight: 600;
+}

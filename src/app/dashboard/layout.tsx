@@ -1,22 +1,14 @@
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import { DashboardAnnouncements } from "@/components/dashboard-announcements";
-import { auth } from "@/auth";
-export default async function DashboardLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const session = await auth();
+import { BannerLines } from "@/components/banner-lines";
+import { SiteNav } from "@/components/nav/site-nav";
+
+export default function DashboardLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <div className="px-4">
-          <DashboardAnnouncements />
-        </div>
-        {children}
-      </SidebarInset>
-    </SidebarProvider>
+    <>
+      <BannerLines />
+      <div style={{ position: "relative", flex: 1, display: "flex", flexDirection: "column" }}>
+        <SiteNav />
+        <main id="content">{children}</main>
+      </div>
+    </>
   );
 }
