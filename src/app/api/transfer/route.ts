@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { isAmount, isDiscordId } from "@/lib/input";
 
 export async function POST(request: NextRequest) {
   try {
@@ -17,9 +18,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing user ID" }, { status: 400 });
     }
 
-    if (!to) {
+    if (!isDiscordId(to)) {
       return NextResponse.json(
-        { error: "Missing recipient Discord ID" },
+        { error: "Invalid recipient Discord ID" },
         { status: 400 }
       );
     }
@@ -31,7 +32,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!coins || typeof coins !== "number" || coins <= 0 || !Number.isFinite(coins)) {
+    if (!isAmount(coins)) {
       return NextResponse.json(
         { error: "Invalid transfer amount" },
         { status: 400 }

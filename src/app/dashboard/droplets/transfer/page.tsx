@@ -30,6 +30,7 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 import axios from "axios";
+import { isAmount, isDiscordId } from "@/lib/input";
 import { ArrowRightLeft, Droplets, Send } from "lucide-react";
 import { Cover } from "@/components/ui/cover";
 interface TransferResponse {
@@ -71,13 +72,13 @@ export default function TransferPage() {
   });
 
   const handleTransfer = async () => {
-    if (!recipientId.trim()) {
+    if (!isDiscordId(recipientId.trim())) {
       toast.error(t("errors.invalidRecipient"));
       return;
     }
 
-    const transferAmount = parseFloat(amount);
-    if (!transferAmount || transferAmount <= 0) {
+    const transferAmount = Number(amount);
+    if (!isAmount(transferAmount)) {
       toast.error(t("errors.invalidAmount"));
       return;
     }
@@ -217,8 +218,8 @@ export default function TransferPage() {
                     onChange={(e) => setAmount(e.target.value)}
                     className="h-12 text-base"
                     disabled={isLoading}
-                    min="0"
-                    step="0.01"
+                    min="1"
+                    step="1"
                   />
                 </div>
                 <Cover className="w-full block">
