@@ -1,0 +1,177 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+}
+
+.card canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* the picture is cut at its right edge and its foot: both stay at the edge of the screen */
+.figure {
+  position: absolute;
+  top: 5.5%;
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: 131%;
+}
+
+.words {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(32px, 8svh, 72px);
+}
+
+.name {
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.line {
+  max-width: 15em;
+  margin: 16px 0 32px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 20px;
+}
+
+.about {
+  padding: clamp(96px, 20vh, 200px) var(--pad);
+}
+
+.slogan {
+  font-size: clamp(40px, 9vw, 148px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 34em;
+  margin-top: 28px;
+  color: var(--soft);
+  font-size: 20px;
+}
+
+.features {
+  margin-top: clamp(72px, 14vh, 140px);
+}
+
+.features li {
+  font-size: clamp(27px, 5.8vw, 96px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.features li + li {
+  margin-top: 0.42em;
+}
+
+.reviews {
+  padding: 0 var(--pad) clamp(96px, 20vh, 200px);
+  display: grid;
+  gap: clamp(40px, 6vh, 64px);
+}
+
+.reviews h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.reviews figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 48px;
+}
+
+.reviews blockquote {
+  font-size: clamp(40px, 9vw, 148px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.reviews figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+.end img {
+  width: 100%;
+  height: min(100svh, 62.6vw);
+  object-fit: cover;
+  object-position: 50% 82%;
+}
+
+.meow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(40px, 8vh, 72px) var(--pad) clamp(64px, 12vh, 112px);
+}
+
+.footer {
+  padding: 0 var(--pad) 48px;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 32px;
+  margin: 12px 0;
+}
+
+@media (max-aspect-ratio: 23/20) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .card {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: 63svh;
+    overflow: hidden;
+  }
+
+  .figure {
+    top: 5%;
+    right: -13vw;
+    height: 122%;
+  }
+
+  .words {
+    position: static;
+    flex: 1;
+    padding: 28px var(--pad) 40px;
+  }
+
+  .line {
+    margin: 10px 0 24px;
+  }
+
+  .end img {
+    height: 100vw;
+    max-height: 80svh;
+    object-position: 38% 88%;
+  }
+}

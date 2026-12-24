@@ -1,0 +1,66 @@
+.login {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.picture {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 100%;
+}
+
+.words {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(32px, 8svh, 72px);
+  width: calc(42% - var(--pad) - 32px);
+}
+
+.words form {
+  margin: 32px 0 24px;
+}
+
+.hello {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.error {
+  max-width: 34em;
+  margin-top: 24px;
+  font-size: 20px;
+}
+
+.huge {
+  font-size: clamp(48px, 10vw, 160px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+@media (max-aspect-ratio: 23/20) {
+  .login {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .picture {
+    position: static;
+    width: 100%;
+    height: 56svh;
+    padding-top: 72px;
+  }
+
+  .words {
+    position: static;
+    width: auto;
+    padding: 32px var(--pad) 40px;
+  }
+}
