@@ -36,36 +36,27 @@ const formatOptions: Record<string, Intl.DateTimeFormatOptions> = {
   },
 };
 
-function formatRelativeTime(timestamp: number): string {
-  const now = Date.now();
-  const diff = now - timestamp * 1000;
-  const seconds = Math.floor(diff / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
-  const months = Math.floor(days / 30);
-  const years = Math.floor(days / 365);
-
-  if (years > 0) return `${years} year${years > 1 ? "s" : ""} ago`;
-  if (months > 0) return `${months} month${months > 1 ? "s" : ""} ago`;
-  if (days > 0) return `${days} day${days > 1 ? "s" : ""} ago`;
-  if (hours > 0) return `${hours} hour${hours > 1 ? "s" : ""} ago`;
-  if (minutes > 0) return `${minutes} minute${minutes > 1 ? "s" : ""} ago`;
-  return "just now";
+function formatRelativeTime(timestamp: number, locale: string, now: number): string {
+  const seconds = timestamp - Math.floor(now / 1000);
+  const size = Math.abs(seconds);
+  const steps: [number, Intl.RelativeTimeFormatUnit][] = [
+    [31536000, "year"],
+    [2592000, "month"],
+    [86400, "day"],
+    [3600, "hour"],
+    [60, "minute"],
+  ];
+  const words = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const step = steps.find(([length]) => size >= length);
+  return step ? words.format(Math.trunc(seconds / step[0]), step[1]) : words.format(0, "second");
 }
 
-export function parseDiscordTimestamp(text: string): string {
-  return text.replace(
-    DISCORD_TIMESTAMP_REGEX,
-    (match, timestamp, format = "f") => {
-      const date = new Date(parseInt(timestamp) * 1000);
-
-      if (format === "R") {
-        return formatRelativeTime(parseInt(timestamp));
-      }
-
-      const options = formatOptions[format] || formatOptions.f;
-      return date.toLocaleString("en-US", options);
-    }
-  );
+export function parseDiscordTimestamp(text: string, locale = "en", now = Date.now()): string {
+  return text.replace(DISCORD_TIMESTAMP_REGEX, (_match, stamp: string, format = "f") => {
+    const seconds = Number(stamp);
+    if (format === "R") return formatRelativeTime(seconds, locale, now);
+    const date = new Date(seconds * 1000);
+    if (Number.isNaN(date.getTime())) return _match;
+    return date.toLocaleString(locale, { ...(formatOptions[format] || formatOptions.f), timeZone: "Asia/Taipei", hourCycle: "h23" });
+  });
 }
