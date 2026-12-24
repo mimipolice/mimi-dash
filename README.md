@@ -9,7 +9,7 @@ A modern client-area for managing your game servers! Built with love using Next.
 - 🎮 **Server Management** - Create and manage game servers
 - 🌍 **Internationalization** - Works in English, Chinese (Simple & Traditional)
 - 🔐 **Discord Login** - Login with Discord accounts
-- 🎨 **Modern & Simple UI** - Beautiful design with dark/light themes
+- 🎨 **Modern & Simple UI** - Large type and real pictures on black
 - ⚡ **Blazing Fast** - Built with Next.js and React
 - 📱 **Responsive** - Looks great on your phone and computer
 - 📊 **Simple Stats** - See how your servers are doing
@@ -21,11 +21,11 @@ A modern client-area for managing your game servers! Built with love using Next.
 
 - **Main Framework**: Next.js 15
 - **Frontend**: React 19, TypeScript
-- **Styles**: Tailwind CSS
-- **Components**: shadcn/ui
+- **Styles**: Plain CSS (`src/app/globals.css` and CSS modules)
+- **Graphics**: WebGL 2, no library (`src/lib/gl.ts`)
 - **Authentication**: Auth.js & Discord
 - **Multi-language**: next-intl
-- **Animations**: Framer Motion
+- **Tests**: `npm test` (Node 22.18 or newer), `npm run typecheck`, `npm run lint`
 
 ## ⚠️ Important Note!
 
@@ -69,6 +69,12 @@ Run this command:
 ```bash
 npm run dev
 ```
+
+### 🃏 The picture on the front page
+
+`cardPicture` in `src/config.ts` names one file. `fit: "figure"` is a cut-out that stands in front of the card,
+`fit: "full"` is a whole picture printed on it, `null` shows the card alone. Where the current pictures come from
+is written in `public/images/card/SOURCES.md`.
 
 ### 🌍 Deployment
 
