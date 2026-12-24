@@ -6,6 +6,8 @@ import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, tierOf } from "..
 import { parseDiscordTimestamp } from "../src/lib/discord-timestamp.ts";
 import { findDocs, type DocumentMetadata } from "../src/lib/docs.ts";
 import { formatDay, formatNumber, formatShare, formatTime, idGroups, numberParts, toDate } from "../src/lib/format.ts";
+import { errorSummary } from "../src/lib/error-summary.ts";
+import { isAmount, isAnnouncementId, isDiscordId } from "../src/lib/input.ts";
 import { countByDay, couponState, fromLocalField, sortRows, toLocalField } from "../src/lib/lists.ts";
 import { pickLocale } from "../src/lib/locale.ts";
 import { publicNews } from "../src/lib/news.ts";
@@ -176,13 +178,40 @@ test("the docs are found in both languages", () => {
 
 test("transfers: what is wrong before and after sending", () => {
   assert.deepEqual(checkTransfer("900000000000000002", "5000"), {});
-  assert.deepEqual(checkTransfer(" 90000000000000002 ", "0.5"), {});
+  assert.deepEqual(checkTransfer(" 90000000000000002 ", " 1 "), {});
+  assert.deepEqual(checkTransfer("0900000000000000002", "0.5"), { to: "invalidRecipient", amount: "invalidAmount" });
   assert.deepEqual(checkTransfer("", ""), { to: "invalidRecipient", amount: "invalidAmount" });
   assert.deepEqual(checkTransfer("@someone", "-1"), { to: "invalidRecipient", amount: "invalidAmount" });
   assert.equal(transferTrouble("Insufficient balance for this"), "insufficientBalance");
   assert.equal(transferTrouble("Rate limit exceeded"), "rateLimitExceeded");
   assert.equal(transferTrouble(undefined), "transferFailed");
   assert.equal(transferTrouble("something new"), null);
+});
+
+test("a Discord ID is written in one way only", () => {
+  for (const id of ["58650211853035111", "900000000000000002", "1234567890123456789", "9223372036854775807"]) assert.equal(isDiscordId(id), true, id);
+  const id = "900000000000000002";
+  for (const no of ["", "0", "5865021185303511", `0${id}`, ` ${id}`, `${id} `, `${id}\n`, `+${id}`, `-${id}`, `${id}.0`, "0x0C7D713B49DA0002", "９０００００００００００００００００２",
+    "9223372036854775808", "123456789012345678901", null, undefined, 900000000000000002, [id], { id }]) assert.equal(isDiscordId(no), false, JSON.stringify(no));
+});
+
+test("an amount is a whole number above zero", () => {
+  for (const n of [1, 10, 5000, Number.MAX_SAFE_INTEGER]) assert.equal(isAmount(n), true, String(n));
+  for (const n of [0, -1, 0.5, 10.01, NaN, Infinity, 2 ** 53, 1e300, "5", null, undefined, [5]]) assert.equal(isAmount(n), false, String(n));
+});
+
+test("the number of an announcement", () => {
+  for (const id of ["1", "12", "999999999999999"]) assert.equal(isAnnouncementId(id), true, id);
+  for (const id of ["", "0", "01", "-1", "1.5", "1e3", "abc", "12?x", "../12", "12/..", "%2e", "12\n", "1000000000000000"]) assert.equal(isAnnouncementId(id), false, JSON.stringify(id));
+});
+
+test("the log gets a summary without the request", () => {
+  const failed = Object.assign(new Error("Request failed with status code 400"), {
+    name: "AxiosError", code: "ERR_BAD_REQUEST", config: { headers: { Authorization: "Bearer hidden" } }, response: { status: 400, config: { headers: { Authorization: "Bearer hidden" } } },
+  });
+  assert.deepEqual(errorSummary(failed), { name: "AxiosError", message: "Request failed with status code 400", code: "ERR_BAD_REQUEST", status: 400 });
+  assert.deepEqual(errorSummary(new TypeError("no")), { name: "TypeError", message: "no", code: undefined, status: undefined });
+  for (const odd of [null, undefined, "text", { a: 1 }]) assert.deepEqual(errorSummary(odd), { message: "Unknown error" });
 });
 
 test("all three languages have the same strings, none empty", () => {
