@@ -173,7 +173,8 @@ export function CardDeck({
       if (x - half < box.right && y - 24 < box.bottom) return [];
       if (free.some((f) => x - half < f.right && x + half > f.left && Math.abs(f.top - y) < 26)) return [];
       free.push({ left: x - half, right: x + half, top: y });
-      return [{ key: g.rarity, text, x, y }];
+      // a new deck brings its names with it, a new window size only moves them
+      return [{ key: `${g.rarity} ${deck.cards.length}`, text, x, y }];
     });
   }, [box, deck]);
 

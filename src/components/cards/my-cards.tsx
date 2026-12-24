@@ -65,7 +65,7 @@ export function MyCards({ userId, children }: { userId: string; children?: React
             ) : user.failed ? (
               <span className="unseen">{n("cards")}</span>
             ) : (
-              <span className="soft">{c("loading")}</span>
+              <span className={css.wait}>{c("loading")}</span>
             )}
           </h1>
           {user.failed ? (
@@ -76,7 +76,9 @@ export function MyCards({ userId, children }: { userId: string; children?: React
               }}
             />
           ) : (
-            <p className={css.unit}>{c("droplets")}</p>
+            <p className={css.unit} style={{ visibility: user.data ? undefined : "hidden" }}>
+              {c("droplets")}
+            </p>
           )}
 
           <div ref={words} className={css.luck}>
