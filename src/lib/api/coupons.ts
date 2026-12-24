@@ -31,15 +31,20 @@ export interface CouponUsageData {
   statistics: CouponUsageStatistics;
 }
 
+/** What the backend gave as the reason. Without one the page shows its own words. */
+async function reason(response: Response): Promise<Error> {
+  const answer = await response.json().catch(() => null);
+  return new Error(answer?.errors?.join(", ") || answer?.error?.message || "");
+}
+
 export async function fetchCoupons(): Promise<Coupon[]> {
-  console.log("Fetching coupons...");
   const response = await fetch("/api/admin/coupons");
-  console.log("Fetch response status:", response.status);
   if (!response.ok) {
     throw new Error("Failed to fetch coupons");
   }
+  // the route answers 200 even when the backend refused, only the list tells
   const result = await response.json();
-  console.log("Coupons data from API:", result.data);
+  if (!Array.isArray(result.data)) throw new Error("Failed to fetch coupons");
   return result.data;
 }
 
@@ -57,10 +62,7 @@ export async function createCoupon(
     body: JSON.stringify(data),
   });
   if (!response.ok) {
-    const err = await response.json();
-    throw new Error(
-      (err.errors && err.errors.join(", ")) || "An unknown error occurred"
-    );
+    throw await reason(response);
   }
   return response.json();
 }
@@ -74,10 +76,7 @@ export async function updateCoupon(data: Partial<Coupon> & { id: string }) {
     body: JSON.stringify(data),
   });
   if (!response.ok) {
-    const err = await response.json();
-    throw new Error(
-      (err.errors && err.errors.join(", ")) || "An unknown error occurred"
-    );
+    throw await reason(response);
   }
   return response.json();
 }
@@ -85,10 +84,7 @@ export async function updateCoupon(data: Partial<Coupon> & { id: string }) {
 export async function fetchCouponUsage(id: string): Promise<CouponUsageData> {
   const response = await fetch(`/api/admin/coupons/${id}/usage`);
   if (!response.ok) {
-    const err = await response.json();
-    throw new Error(
-      (err.errors && err.errors.join(", ")) || "An unknown error occurred"
-    );
+    throw await reason(response);
   }
   const result = await response.json();
   return result.data;
@@ -99,10 +95,7 @@ export async function deleteCoupon(id: string) {
     method: "DELETE",
   });
   if (!response.ok) {
-    const err = await response.json();
-    throw new Error(
-      (err.errors && err.errors.join(", ")) || "An unknown error occurred"
-    );
+    throw await reason(response);
   }
   return response.json();
 }
