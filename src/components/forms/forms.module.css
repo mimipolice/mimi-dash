@@ -22,7 +22,7 @@
   font-size: clamp(38px, 9vw, 148px);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--large);
   caret-color: #fff;
 }
 
@@ -39,8 +39,10 @@
   border-bottom-color: var(--bad);
 }
 
+/* the longest ID, 19 digits, fits on a phone */
 .id {
-  font-size: clamp(27px, 6.2vw, 96px);
+  font-size: clamp(18px, 5.7vw, 96px);
+  letter-spacing: var(--digits);
 }
 
 .pair {
@@ -70,7 +72,7 @@
   font-size: clamp(56px, 13vw, 208px);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--digits);
 }
 
 .rows {

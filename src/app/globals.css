@@ -9,6 +9,9 @@
 
 :root {
   color-scheme: dark;
+  /* large type: tighter than this and digits such as 204 or pairs such as ky touch */
+  --large: -0.01em;
+  --digits: 0.012em;
   --pad: clamp(20px, 6.25vw, 90px);
   --soft: rgb(255 255 255 / 0.7);
   --line: rgb(255 255 255 / 0.16);
@@ -145,7 +148,7 @@ button:disabled {
   font-size: clamp(36px, 4.6vw, 54px);
   font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--large);
   text-wrap: balance;
 }
 
@@ -153,7 +156,7 @@ button:disabled {
   font-size: clamp(25px, 2.8vw, 33px);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--large);
 }
 
 .soft {
@@ -367,7 +370,7 @@ html:has(dialog[open]) {
   color: #fff;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--large);
 }
 
 .prose h1 {

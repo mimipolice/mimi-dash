@@ -42,7 +42,7 @@
   font-size: clamp(44px, 6.1vw, 88px);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: var(--digits);
   min-height: 1em;
 }
 
@@ -142,7 +142,7 @@ select.pick {
   font-size: clamp(40px, 6.6vw, 96px);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--large);
 }
 
 .again {

@@ -40,7 +40,7 @@
   font-size: clamp(33px, 4.6vw, 54px);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--digits);
 }
 
 .scroll {
