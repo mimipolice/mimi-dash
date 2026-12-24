@@ -3,6 +3,8 @@
     "loading": "Loading",
     "failed": "Could not load this",
     "retry": "Try again",
+    "lost": "There is no such page",
+    "broken": "This page has an error",
     "cancel": "Cancel",
     "close": "Close",
     "language": "Language",

@@ -3,6 +3,8 @@
     "loading": "读取中",
     "failed": "读不到数据",
     "retry": "再试一次",
+    "lost": "没有这一页",
+    "broken": "这一页出错了",
     "cancel": "取消",
     "close": "关闭",
     "language": "语言",

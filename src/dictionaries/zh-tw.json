@@ -3,6 +3,8 @@
     "loading": "讀取中",
     "failed": "讀不到資料",
     "retry": "再試一次",
+    "lost": "沒有這一頁",
+    "broken": "這一頁出錯了",
     "cancel": "取消",
     "close": "關閉",
     "language": "語言",
