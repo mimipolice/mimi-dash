@@ -11,7 +11,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       clientId: process.env.AUTH_DISCORD_ID,
       clientSecret: process.env.AUTH_DISCORD_SECRET,
       authorization:
-        "https://discord.com/api/oauth2/authorize?scope=identify+email", // OPTIONAL: Add guilds "+guilds"
+        "https://discord.com/api/oauth2/authorize?scope=identify", // OPTIONAL: Add guilds "+guilds"
     }),
   ],
 
@@ -46,13 +46,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         const discordProfile = profile as {
           id: string;
           username: string;
-          email: string;
           avatar: string | null;
         };
 
         token.id = discordProfile.id;
         token.name = discordProfile.username;
-        token.email = discordProfile.email;
         token.picture = discordProfile.avatar
           ? `https://cdn.discordapp.com/avatars/${discordProfile.id}/${discordProfile.avatar}.png`
           : null;
@@ -63,6 +61,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         );
         token.isAdmin = isAdmin;
       }
+      // sessions from before still carry the address
+      delete token.email;
       return token;
     },
     async signIn({ user, account, profile }) {

@@ -12,7 +12,7 @@ registerHooks({
   resolve(specifier, context, next) {
     if (specifier === "@/auth") return { url: LOGIN, shortCircuit: true };
     if (specifier.startsWith("@/")) return next(new URL(`../src/${specifier.slice(2)}.ts`, import.meta.url).href, context);
-    return next(specifier === "next/server" ? "next/server.js" : specifier, context);
+    return next(/^next\/\w+$/.test(specifier) ? `${specifier}.js` : specifier, context);
   },
 });
 
@@ -105,4 +105,30 @@ test("redeeming leaves neither the code nor the reader in the log", async (t) =>
   backend(404, { message: "Coupon not found" });
   assert.equal((await redeem(post({ code: "SECRET-CODE" }))).status, 404);
   assert.doesNotMatch(JSON.stringify(lines), new RegExp(`SECRET-CODE|${ADMIN}|invented`));
+});
+
+test("the login asks Discord only for the profile and drops the address in older sessions", async () => {
+  Object.assign(process.env, { AUTH_SECRET: "invented-secret-for-this-test-only", AUTH_TRUST_HOST: "true", AUTH_DISCORD_ID: "1", AUTH_DISCORD_SECRET: "x" });
+  const { handlers } = await import("../src/auth.ts");
+  const { NextRequest } = await import("next/server");
+  const { encode } = await import("next-auth/jwt");
+  const get = (path: string, cookie = "") => handlers.GET(new NextRequest(`http://site.invalid/api/auth/${path}`, { headers: { cookie } }));
+
+  const salt = "authjs.session-token";
+  const token = { id: ADMIN, name: "someone", email: "someone@example.invalid" };
+  const session = await get("session", `${salt}=${await encode({ token, secret: process.env.AUTH_SECRET!, salt })}`);
+  assert.deepEqual((await session.json()).user, { id: ADMIN, name: "someone" });
+
+  const csrf = await get("csrf");
+  const { csrfToken } = await csrf.json();
+  const start = await handlers.POST(
+    new NextRequest("http://site.invalid/api/auth/signin/discord", {
+      method: "POST",
+      headers: { cookie: csrf.headers.getSetCookie().map((c: string) => c.split(";")[0]).join("; "), "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ csrfToken }),
+    })
+  );
+  const to = new URL(start.headers.get("location")!);
+  assert.equal(to.host, "discord.com");
+  assert.equal(to.searchParams.get("scope"), "identify");
 });
