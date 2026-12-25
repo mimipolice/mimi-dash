@@ -136,6 +136,10 @@ button:disabled {
   z-index: 9;
   top: 12px;
   left: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
   padding: 10px 20px;
   border-radius: 22px;
   background: #fff;
@@ -481,6 +485,8 @@ html:has(dialog[open]) {
 /* the old front page */
 
 .fox {
+  /* what the square picture leaves over; when that is too little, the picture loses its sides */
+  --words: max(320px, 100vw - 100svh - var(--pad) - 32px);
   position: relative;
   height: 100svh;
   overflow: hidden;
@@ -490,8 +496,11 @@ html:has(dialog[open]) {
   position: absolute;
   right: 0;
   bottom: 0;
+  width: calc(100vw - var(--words) - var(--pad) - 32px);
   height: 100%;
   max-width: none;
+  object-fit: cover;
+  object-position: 35%;
   image-rendering: pixelated;
 }
 
@@ -499,7 +508,7 @@ html:has(dialog[open]) {
   position: absolute;
   left: var(--pad);
   bottom: clamp(32px, 8svh, 72px);
-  width: calc(100vw - 100svh - var(--pad) - 32px);
+  width: var(--words);
 }
 
 .fox p {
@@ -507,7 +516,8 @@ html:has(dialog[open]) {
   font-size: 20px;
 }
 
-@media (max-aspect-ratio: 23/20) {
+/* upright only where the words have room below the picture */
+@media (max-aspect-ratio: 3/4) {
   .fox video {
     top: 0;
     left: 0;

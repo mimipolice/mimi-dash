@@ -7,7 +7,10 @@ export function Num({ value, signed = false }: { value: number | string; signed?
   const point = fraction && `.${fraction}`;
   return (
     <>
-      <span className="unseen">{sign + groups.join("") + point}</span>
+      {/* not part of a selection: a double click would copy the number twice */}
+      <span className="unseen" style={{ userSelect: "none", WebkitUserSelect: "none" }}>
+        {sign + groups.join("") + point}
+      </span>
       <span className="number" aria-hidden>
         {groups.map((g, i) => (
           <span key={i}>{(i ? "" : sign) + g + (i === groups.length - 1 ? point : "")}</span>
