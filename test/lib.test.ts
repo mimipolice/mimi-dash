@@ -13,7 +13,7 @@ import { isAmount, isAnnouncementId, isBannerId, isDiscordId } from "../src/lib/
 import { countByDay, couponState, fromLocalField, sortRows, toLocalField } from "../src/lib/lists.ts";
 import { pickLocale } from "../src/lib/locale.ts";
 import { publicNews } from "../src/lib/news.ts";
-import { checkTransfer, transferTrouble } from "../src/lib/transfer.ts";
+import { checkTransfer, groupAmount, readAmount, transferTrouble } from "../src/lib/transfer.ts";
 
 test("numbers stand in groups of three", () => {
   assert.deepEqual(numberParts(8204119), { negative: false, groups: ["8", "204", "119"], fraction: "" });
@@ -212,6 +212,20 @@ test("transfers: what is wrong before and after sending", () => {
   assert.equal(transferTrouble("Rate limit exceeded"), "rateLimitExceeded");
   assert.equal(transferTrouble(undefined), "transferFailed");
   assert.equal(transferTrouble("something new"), null);
+  for (const said of ["Internal Server Error", "Internal server error", "Validation Error"]) assert.equal(transferTrouble(said), "transferFailed", said);
+  assert.equal(transferTrouble("Invalid transfer amount"), "invalidAmount");
+});
+
+test("an amount can be typed the way the page shows it", () => {
+  for (const [text, amount] of [["5000", 5000], ["5,000", 5000], ["5 000", 5000], [formatNumber(8204119), 8204119], ["\u2009 8\u202f204\u202f119 ", 8204119], ["５０００", 5000], ["１，０００", 1000], ["5 000,000", 5000000], ["007", 7]] as const) {
+    assert.equal(readAmount(text), amount, text);
+    assert.deepEqual(checkTransfer("900000000000000002", text), {}, text);
+    assert.equal(groupAmount(text), formatNumber(amount), text);
+  }
+  for (const text of ["", " ", "abc", "0.5", "1,5", "1,00", ",5", "5,", "-5", "+5", "1e3", "0x10", "99999999999999999999"]) {
+    assert.deepEqual(checkTransfer("900000000000000002", text), { amount: "invalidAmount" }, text);
+    assert.equal(groupAmount(text), text);
+  }
 });
 
 test("a Discord ID is written in one way only", () => {

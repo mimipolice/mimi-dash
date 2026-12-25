@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Num } from "@/components/number";
 import { useLoad } from "@/hooks/use-load";
 import { formatNumber } from "@/lib/format";
-import { checkTransfer, transferTrouble } from "@/lib/transfer";
+import { checkTransfer, groupAmount, readAmount, transferTrouble } from "@/lib/transfer";
 import css from "./forms.module.css";
 
 interface Details {
@@ -45,7 +45,7 @@ export function Transfer() {
       const response = await fetch("/api/transfer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ to: to.trim(), coins: Number(amount) }),
+        body: JSON.stringify({ to: to.trim(), coins: readAmount(amount) }),
       });
       const answer = await response.json();
       if (answer.success && answer.transfer_details) {
@@ -127,9 +127,13 @@ export function Transfer() {
             className={`${css.giant} ${css.id}`}
             value={amount}
             onChange={(e) => {
-              setAmount(e.target.value);
+              const { value, selectionEnd } = e.target;
+              // inside the number, or while an input method is at work, new gaps would move the cursor
+              const wait = selectionEnd !== value.length || (e.nativeEvent as InputEvent).isComposing;
+              setAmount(wait ? value : groupAmount(value));
               setWrong((w) => ({ ...w, amount: undefined }));
             }}
+            onBlur={() => setAmount(groupAmount(amount))}
             inputMode="numeric"
             autoComplete="off"
             aria-invalid={!!wrong.amount}
