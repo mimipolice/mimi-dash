@@ -39,6 +39,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(response.data);
   } catch (error) {
     // someone who has not used the bot yet has no row in the backend: a balance of 0
+    // Open: the backend has to send this 404 itself. While it throws there, its answer is a 500 like
+    // for every other failure, and a 500 must not be read as a balance of 0.
     if (
       axios.isAxiosError(error) &&
       error.response?.status === 404 &&
