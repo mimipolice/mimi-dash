@@ -1,5 +1,7 @@
 /** Sorting and counting for the admin tables. */
 
+import { dayKey } from "./format.ts";
+
 export type Direction = 1 | -1;
 
 /** Empty values stay at the end in both directions; numbers written as text sort as numbers. */
@@ -25,22 +27,19 @@ export interface DayCount {
   count: number;
 }
 
-const dayIn = (date: Date, zone: string) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-
 /** One entry for each of the last `days` days, the oldest first, days without use included. */
 export function countByDay(
   rows: { at: string; count: number }[],
   days: number,
   now = new Date(),
-  zone = "Asia/Taipei"
+  zone?: string
 ): DayCount[] {
   const sums = new Map<string, number>();
-  for (let i = days - 1; i >= 0; i--) sums.set(dayIn(new Date(now.getTime() - i * 86400000), zone), 0);
+  for (let i = days - 1; i >= 0; i--) sums.set(dayKey(new Date(now.getTime() - i * 86400000), zone), 0);
   for (const row of rows) {
     const date = new Date(row.at);
     if (Number.isNaN(date.getTime()) || !Number.isFinite(row.count)) continue;
-    const day = dayIn(date, zone);
+    const day = dayKey(date, zone);
     if (sums.has(day)) sums.set(day, sums.get(day)! + row.count);
   }
   return [...sums].map(([day, count]) => ({ day, count }));

@@ -14,6 +14,7 @@ import {
 } from "@/lib/api/announcements";
 import { fetchImageOptions } from "@/lib/api/routes";
 import { formatDay } from "@/lib/format";
+import { isPublic } from "@/lib/news";
 import { AdminTable, Field, FormButtons, SeverityChoice, State, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
@@ -48,7 +49,7 @@ export function NewsAdmin() {
             name: t("date"),
             cell: (n) => {
               const day = formatDay(n.published_at, locale);
-              return new Date(n.published_at).getTime() > Date.now() ? t("later", { date: day }) : <span className="soft">{day}</span>;
+              return isPublic(n) ? <span className="soft">{day}</span> : t("later", { date: day });
             },
           },
           { key: "view_count", name: t("views"), right: true, cell: (n) => <Num value={n.view_count} /> },

@@ -152,9 +152,13 @@ test("time fields go there and back", () => {
 });
 
 test("only published news, the newest first", () => {
-  const now = Date.parse("2026-12-24T00:00:00Z");
   const news = [{ published_at: "2026-12-01" }, { published_at: "2026-12-25" }, { published_at: "2026-12-20" }, { published_at: "?" }];
-  assert.deepEqual(publicNews(news, now).map((n) => n.published_at), ["2026-12-20", "2026-12-01"]);
+  const seen = (now: string) => publicNews(news, new Date(now)).map((n) => n.published_at);
+  assert.deepEqual(seen("2026-12-24T00:00:00Z"), ["2026-12-20", "2026-12-01"]);
+  assert.deepEqual(seen("2026-12-24T23:59:59+08:00"), ["2026-12-20", "2026-12-01"]);
+  assert.deepEqual(seen("2026-12-25T00:00:00+08:00"), ["2026-12-25", "2026-12-20", "2026-12-01"]);
+  assert.deepEqual(seen("2026-12-25T00:30:00+08:00"), ["2026-12-25", "2026-12-20", "2026-12-01"]);
+  assert.deepEqual(publicNews([]), []);
 });
 
 test("Discord times in the text", () => {

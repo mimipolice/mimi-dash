@@ -44,6 +44,10 @@ export function toDate(value: string | null | undefined): Date | null {
 
 const ZONE = "Asia/Taipei";
 
+/** 2026-12-24 */
+export const dayKey = (date: Date, zone = ZONE) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+
 /** The year is left out while it is the current one. */
 export function formatDay(value: string | null | undefined, locale: string, now = new Date()): string {
   const date = toDate(value);
