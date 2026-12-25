@@ -242,6 +242,8 @@
     "code": "代碼",
     "reward": "油幣",
     "limit": "可用次數",
+    "unlimited": "不限",
+    "unlimitedHint": "留空就不限次數",
     "usedOf": "已用",
     "expires": "到期",
     "never": "不會到期",

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { AskDelete, Sheet } from "@/components/dialog";
 import { Id, Num } from "@/components/number";
+import { couponBody } from "@/lib/admin-forms";
 import {
   createCoupon,
   deleteCoupon,
@@ -14,7 +15,7 @@ import {
   type CouponUsageData,
 } from "@/lib/api/coupons";
 import { formatDay, formatNumber, formatTime } from "@/lib/format";
-import { countByDay, couponState, fromLocalField, toLocalField } from "@/lib/lists";
+import { countByDay, couponState, toLocalField } from "@/lib/lists";
 import { AdminTable, Field, FormButtons, State, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
@@ -91,7 +92,7 @@ export function CouponsAdmin() {
           },
           { key: "reward_amount", name: t("reward"), right: true, cell: (c) => <Num value={c.reward_amount} /> },
           { key: "actual_used_count", name: t("usedOf"), right: true, cell: (c) => <Num value={c.actual_used_count} /> },
-          { key: "usage_limit", name: t("limit"), right: true, cell: (c) => <Num value={c.usage_limit} /> },
+          { key: "usage_limit", name: t("limit"), right: true, cell: (c) => (Number(c.usage_limit) > 0 ? <Num value={c.usage_limit!} /> : t("unlimited")) },
           { key: "expires_at", name: t("expires"), cell: (c) => (c.expires_at ? formatTime(c.expires_at, locale) : t("never")) },
           { key: "created_at", name: t("created"), cell: (c) => <span className="soft">{formatDay(c.created_at, locale)}</span> },
           { key: "updated_at", name: t("updated"), cell: (c) => <span className="soft">{formatDay(c.updated_at, locale)}</span> },
@@ -197,18 +198,12 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
     e.preventDefault();
     const sent = new FormData(e.currentTarget);
     const text = (k: string) => String(sent.get(k) ?? "").trim();
-    const missing = Object.fromEntries(["code", "reward_amount", "usage_limit"].filter((k) => !text(k)).map((k) => [k, true]));
+    const missing = Object.fromEntries(["code", "reward_amount"].filter((k) => !text(k)).map((k) => [k, true]));
     setWrong(missing);
     const first = Object.keys(missing)[0];
     if (first) return (e.currentTarget.elements.namedItem(first) as HTMLElement).focus();
 
-    const data = {
-      code: text("code"),
-      reward_amount: text("reward_amount"),
-      usage_limit: text("usage_limit"),
-      expires_at: fromLocalField(text("expires_at")) || undefined,
-      is_active: sent.get("is_active") === "on",
-    } as Omit<Coupon, "id" | "created_at" | "updated_at" | "actual_used_count">;
+    const data = couponBody(text, sent.get("is_active") === "on");
     setBusy(true);
     setTrouble("");
     try {
@@ -221,8 +216,8 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
     }
   }
 
-  const field = (name: "code" | "reward_amount" | "usage_limit", label: string, type = "text") => (
-    <Field label={label} wrong={wrong[name] ? a("required") : undefined}>
+  const field = (name: "code" | "reward_amount" | "usage_limit", label: string, type = "text", hint?: string) => (
+    <Field label={label} hint={hint} wrong={wrong[name] ? a("required") : undefined}>
       <input
         className="field"
         name={name}
@@ -244,7 +239,7 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
         {field("code", t("code"))}
         <div className={css.two}>
           {field("reward_amount", t("reward"), "number")}
-          {field("usage_limit", t("limit"), "number")}
+          {field("usage_limit", t("limit"), "number", t("unlimitedHint"))}
         </div>
         <Field label={t("expires")} hint={t("neverHint")}>
           <input className="field" name="expires_at" type="datetime-local" defaultValue={toLocalField(coupon?.expires_at)} />
@@ -301,9 +296,9 @@ function UsageSheet({ coupon, onClose }: { coupon: Coupon; onClose: () => void }
             </p>
             <p>
               <b>
-                <Num value={s.remaining_uses} />
+                {s.remaining_uses === null ? t("unlimited") : <Num value={s.remaining_uses} />}
               </b>
-              {t("left")}
+              {s.remaining_uses === null ? t("limit") : t("left")}
             </p>
           </div>
           {data.usage_details.length ? (

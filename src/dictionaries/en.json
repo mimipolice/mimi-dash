@@ -242,6 +242,8 @@
     "code": "Code",
     "reward": "Droplets",
     "limit": "Uses allowed",
+    "unlimited": "No limit",
+    "unlimitedHint": "Leave empty for no limit",
     "usedOf": "Used",
     "expires": "Expires",
     "never": "Never",

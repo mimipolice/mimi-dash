@@ -2,7 +2,8 @@ export type Coupon = {
   id: string;
   code: string;
   reward_amount: string;
-  usage_limit: string;
+  /** null: any number of times */
+  usage_limit: string | null;
   expires_at: string;
   is_active: boolean;
   created_at: string;
@@ -22,7 +23,7 @@ export interface CouponUsageStatistics {
   unique_users: string;
   first_used: string;
   last_used: string;
-  remaining_uses: string;
+  remaining_uses: string | null;
 }
 
 export interface CouponUsageData {
@@ -48,12 +49,7 @@ export async function fetchCoupons(): Promise<Coupon[]> {
   return result.data;
 }
 
-export async function createCoupon(
-  data: Omit<
-    Coupon,
-    "id" | "is_active" | "created_at" | "updated_at" | "actual_used_count"
-  >
-) {
+export async function createCoupon(data: Partial<Coupon>) {
   const response = await fetch("/api/admin/coupons", {
     method: "POST",
     headers: {

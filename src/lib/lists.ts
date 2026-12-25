@@ -48,7 +48,7 @@ export function countByDay(
 export type CouponState = "active" | "off" | "expired" | "spent";
 
 export function couponState(
-  coupon: { is_active: boolean; expires_at: string | null; usage_limit: string | number; actual_used_count: string | number },
+  coupon: { is_active: boolean; expires_at: string | null; usage_limit: string | number | null; actual_used_count: string | number },
   now = Date.now()
 ): CouponState {
   if (!coupon.is_active) return "off";
