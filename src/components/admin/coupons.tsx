@@ -16,7 +16,7 @@ import {
 } from "@/lib/api/coupons";
 import { formatDay, formatNumber, formatTime } from "@/lib/format";
 import { countByDay, couponState, toLocalField } from "@/lib/lists";
-import { AdminTable, Field, FormButtons, State, useNote, useRows } from "./parts";
+import { AdminTable, Field, FormButtons, Note, State, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
 export function CouponsAdmin() {
@@ -29,6 +29,7 @@ export function CouponsAdmin() {
   const [usage, setUsage] = useState<Coupon | null>(null);
   const [gone, setGone] = useState<Coupon | null>(null);
   const [note, setNote] = useNote();
+  const [copied, setCopied] = useNote<{ id: string; text: string }>();
 
   if (!rows) return <State failed={failed} again={load} />;
 
@@ -36,9 +37,9 @@ export function CouponsAdmin() {
   const copy = async (c: Coupon) => {
     try {
       await navigator.clipboard.writeText(c.code);
-      setNote(n("copied"));
+      setCopied({ id: c.id, text: n("copied") });
     } catch {
-      setNote(n("copyFailed"));
+      setCopied({ id: c.id, text: n("copyFailed") });
     }
   };
   return (
@@ -68,8 +69,8 @@ export function CouponsAdmin() {
         <button type="button" className="primary" onClick={() => setForm("new")}>
           {t("create")}
         </button>
-        <p role="status">{note}</p>
       </div>
+      <Note>{note}</Note>
       <AdminTable<Coupon>
         rows={rows}
         empty={t("empty")}
@@ -85,6 +86,11 @@ export function CouponsAdmin() {
                   <button type="button" className={css.main} aria-label={t("copy", { code: c.code })} onClick={() => copy(c)}>
                     {c.code}
                   </button>
+                  {copied?.id === c.id && (
+                    <span className={`${css.copied} soft`} role="status">
+                      {copied.text}
+                    </span>
+                  )}
                   {state !== "active" && <div className="soft">{t(state)}</div>}
                 </>
               );

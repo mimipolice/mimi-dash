@@ -108,15 +108,24 @@ export function State({ failed, again }: { failed: boolean; again: () => void })
   );
 }
 
-/** A result that stays for a few seconds next to the button that made it. */
-export function useNote() {
-  const [note, setNote] = useState("");
+/** A result that stays for a few seconds. */
+export function useNote<T = string>() {
+  const [note, setNote] = useState<T | null>(null);
   useEffect(() => {
     if (!note) return;
-    const id = setTimeout(() => setNote(""), 4000);
+    const id = setTimeout(() => setNote(null), 4000);
     return () => clearTimeout(id);
   }, [note]);
   return [note, setNote] as const;
+}
+
+/** Stands at the lower edge of the window, wherever the list is scrolled to. */
+export function Note({ children }: { children: React.ReactNode }) {
+  return (
+    <p role="status" className={css.note}>
+      {children}
+    </p>
+  );
 }
 
 export function Field({

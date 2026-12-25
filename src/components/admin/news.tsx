@@ -15,7 +15,7 @@ import {
 import { fetchImageOptions } from "@/lib/api/routes";
 import { formatDay } from "@/lib/format";
 import { isPublic } from "@/lib/news";
-import { AdminTable, Field, FormButtons, SeverityChoice, State, useNote, useRows } from "./parts";
+import { AdminTable, Field, FormButtons, Note, SeverityChoice, State, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
 export function NewsAdmin() {
@@ -35,8 +35,8 @@ export function NewsAdmin() {
         <button type="button" className="primary" onClick={() => setForm("new")}>
           {t("create")}
         </button>
-        <p role="status">{note}</p>
       </div>
+      <Note>{note}</Note>
       <AdminTable<Announcement>
         rows={rows}
         empty={t("empty")}

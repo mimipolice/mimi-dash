@@ -9,7 +9,7 @@ import { createBanner, deleteBanner, fetchBanners, updateBanner } from "@/lib/ap
 import { fetchRouteOptions } from "@/lib/api/routes";
 import { formatTime } from "@/lib/format";
 import { toLocalField } from "@/lib/lists";
-import { AdminTable, Field, FormButtons, SeverityChoice, State, useNote, useRows } from "./parts";
+import { AdminTable, Field, FormButtons, Note, SeverityChoice, State, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
 export function BannersAdmin() {
@@ -29,8 +29,8 @@ export function BannersAdmin() {
         <button type="button" className="primary" onClick={() => setForm("new")}>
           {t("create")}
         </button>
-        <p role="status">{note}</p>
       </div>
+      <Note>{note}</Note>
       <AdminTable<Banner>
         rows={rows}
         empty={t("empty")}

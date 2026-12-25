@@ -90,6 +90,35 @@
 .main {
   font-size: 20px;
   font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  button.main:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.copied {
+  margin-left: 14px;
+  white-space: nowrap;
+}
+
+.note {
+  position: fixed;
+  z-index: 6;
+  bottom: 24px;
+  left: var(--pad);
+  padding: 10px 24px;
+  border-radius: 22px;
+  background: #1a1a1d;
+}
+
+.note:empty {
+  padding: 0;
 }
 
 .warning {
@@ -235,11 +264,19 @@
 }
 
 @media (max-width: 1100px) {
-  .table thead {
-    display: none;
+  /* the names of the columns stay as a row of words: they sort the list */
+  .table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    padding-bottom: 12px;
   }
 
-  .table tr {
+  .table th {
+    padding: 0;
+  }
+
+  .table tbody tr {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100% / 2 - 8px, 170px), 1fr));
     gap: 14px 16px;
@@ -288,7 +325,8 @@
 
   .usage tr {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -296,6 +334,7 @@
   .usage td {
     padding: 0;
     border: 0;
+    overflow-wrap: anywhere;
   }
 
   .usage td:nth-child(2) {
