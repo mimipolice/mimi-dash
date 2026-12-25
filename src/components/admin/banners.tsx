@@ -3,13 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { AskDelete, Sheet } from "@/components/dialog";
-import { bannerBody } from "@/lib/admin-forms";
+import { bannerBody, bannerWrong, unreadIn, type Wrong } from "@/lib/admin-forms";
 import type { Banner } from "@/lib/apiClient";
 import { createBanner, deleteBanner, fetchBanners, updateBanner } from "@/lib/api/banners";
 import { fetchRouteOptions } from "@/lib/api/routes";
 import { formatTime } from "@/lib/format";
-import { toLocalField } from "@/lib/lists";
-import { AdminTable, Field, FormButtons, Note, SeverityChoice, State, useNote, useRows } from "./parts";
+import { AdminTable, Field, FormButtons, Note, SeverityChoice, State, TimeField, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
 export function BannersAdmin() {
@@ -97,7 +96,7 @@ function BannerForm({ banner, onClose }: { banner: Banner | null; onClose: (save
   const t = useTranslations("banners");
   const a = useTranslations("admin");
   const [routes, setRoutes] = useState<{ value: string }[]>([]);
-  const [wrong, setWrong] = useState(false);
+  const [wrong, setWrong] = useState<Wrong>({});
   const [busy, setBusy] = useState(false);
   const [trouble, setTrouble] = useState("");
   useEffect(() => {
@@ -108,10 +107,10 @@ function BannerForm({ banner, onClose }: { banner: Banner | null; onClose: (save
     e.preventDefault();
     const sent = new FormData(e.currentTarget);
     const text = (k: string) => String(sent.get(k) ?? "");
-    if (!text("title").trim()) {
-      setWrong(true);
-      return (e.currentTarget.elements.namedItem("title") as HTMLElement).focus();
-    }
+    const found = bannerWrong(text, unreadIn(e.currentTarget));
+    setWrong(found);
+    const first = Object.keys(found)[0];
+    if (first) return (e.currentTarget.elements.namedItem(first) as HTMLElement).focus();
     const data = bannerBody(text, !!banner);
     setBusy(true);
     setTrouble("");
@@ -125,11 +124,13 @@ function BannerForm({ banner, onClose }: { banner: Banner | null; onClose: (save
     }
   }
 
+  const fine = (name: string) => setWrong((w) => ({ ...w, [name]: undefined }));
+
   return (
     <Sheet title={banner ? t("editing") : t("create")} onClose={() => !busy && onClose(false)}>
       <form className={css.form} onSubmit={save} noValidate>
-        <Field label={a("title")} wrong={wrong ? a("required") : undefined}>
-          <input className="field" name="title" defaultValue={banner?.title} aria-invalid={wrong} onChange={() => setWrong(false)} autoComplete="off" />
+        <Field label={a("title")} wrong={wrong.title && a(wrong.title)}>
+          <input className="field" name="title" defaultValue={banner?.title} aria-invalid={!!wrong.title} onChange={() => fine("title")} autoComplete="off" />
         </Field>
         <Field label={t("short")}>
           <input className="field" name="short" defaultValue={banner?.short_description ?? ""} autoComplete="off" />
@@ -144,12 +145,8 @@ function BannerForm({ banner, onClose }: { banner: Banner | null; onClose: (save
         </Field>
         <SeverityChoice value={banner?.severity ?? "info"} />
         <div className={css.two}>
-          <Field label={t("from")} hint={t("nowHint")}>
-            <input className="field" name="display_from" type="datetime-local" defaultValue={toLocalField(banner?.display_from)} />
-          </Field>
-          <Field label={t("until")} hint={t("foreverHint")}>
-            <input className="field" name="display_until" type="datetime-local" defaultValue={toLocalField(banner?.display_until)} />
-          </Field>
+          <TimeField name="display_from" label={t("from")} hint={t("nowHint")} value={banner?.display_from} wrong={wrong} fine={fine} />
+          <TimeField name="display_until" label={t("until")} hint={t("foreverHint")} value={banner?.display_until} wrong={wrong} fine={fine} />
         </div>
         <FormButtons busy={busy} trouble={trouble} onCancel={() => onClose(false)} />
       </form>

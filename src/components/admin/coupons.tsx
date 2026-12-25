@@ -15,8 +15,8 @@ import {
   type CouponUsageData,
 } from "@/lib/api/coupons";
 import { formatDay, formatNumber, formatTime } from "@/lib/format";
-import { countByDay, couponState, toLocalField } from "@/lib/lists";
-import { AdminTable, Field, FormButtons, Note, State, useNote, useRows } from "./parts";
+import { countByDay, couponState } from "@/lib/lists";
+import { AdminTable, Field, FormButtons, Note, State, TimeField, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
 export function CouponsAdmin() {
@@ -250,9 +250,7 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
           {field("reward_amount", t("reward"), "number")}
           {field("usage_limit", t("limit"), "number", t("unlimitedHint"))}
         </div>
-        <Field label={t("expires")} hint={t("neverHint")}>
-          <input className="field" name="expires_at" type="datetime-local" defaultValue={toLocalField(coupon?.expires_at)} />
-        </Field>
+        <TimeField name="expires_at" label={t("expires")} hint={t("neverHint")} value={coupon?.expires_at} wrong={wrong} fine={fine} />
         {coupon && (
           <label className={css.check}>
             <input type="checkbox" name="is_active" defaultChecked={coupon.is_active} />

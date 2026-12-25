@@ -229,6 +229,7 @@
     "removeNote": "This cannot be undone.",
     "required": "This field is required",
     "wholeNumber": "Enter a whole number above 0",
+    "dateAndTime": "Enter both the date and the time",
     "title": "Title",
     "severity": "Severity",
     "none": "None"

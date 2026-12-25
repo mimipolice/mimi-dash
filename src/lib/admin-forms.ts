@@ -5,24 +5,36 @@ import { fromLocalField } from "./lists.ts";
 type Read = (field: string) => string;
 
 /** Fields that cannot be sent as they are, with the sentence for it under "admin". */
-export type Wrong = Partial<Record<string, "required" | "wholeNumber">>;
+export type Wrong = Partial<Record<string, "required" | "wholeNumber" | "dateAndTime">>;
 
 /**
  * Says whether something stands in a field that the browser cannot read, such as 10e in a number
- * field. The text is empty then, as if nothing had been typed.
+ * field or a date without its time. The text is empty then, as if nothing had been typed.
  */
 export function unreadIn(form: HTMLFormElement) {
   return (field: string) => (form.elements.namedItem(field) as HTMLInputElement).validity.badInput;
 }
+type Unread = ReturnType<typeof unreadIn>;
+
+/** Only a time that is really empty means none. */
+const halfTime = (field: string, text: Read, unread: Unread) => unread(field) || (!!text(field) && !fromLocalField(text(field)));
 
 /** Only a limit that is really empty means any number of times. The backend takes 0 for that too. */
-export function couponWrong(text: Read, unread: ReturnType<typeof unreadIn>): Wrong {
+export function couponWrong(text: Read, unread: Unread): Wrong {
   const wrong: Wrong = {};
   if (!text("code")) wrong.code = "required";
   if (unread("reward_amount")) wrong.reward_amount = "wholeNumber";
   else if (!text("reward_amount")) wrong.reward_amount = "required";
   const limit = text("usage_limit");
   if (unread("usage_limit") || (limit && !isAmount(Number(limit)))) wrong.usage_limit = "wholeNumber";
+  if (halfTime("expires_at", text, unread)) wrong.expires_at = "dateAndTime";
+  return wrong;
+}
+
+export function bannerWrong(text: Read, unread: Unread): Wrong {
+  const wrong: Wrong = {};
+  if (!text("title").trim()) wrong.title = "required";
+  for (const field of ["display_from", "display_until"]) if (halfTime(field, text, unread)) wrong[field] = "dateAndTime";
   return wrong;
 }
 

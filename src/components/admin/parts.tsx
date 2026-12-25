@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { sortRows, type Direction } from "@/lib/lists";
+import type { Wrong } from "@/lib/admin-forms";
+import { sortRows, toLocalField, type Direction } from "@/lib/lists";
 import css from "./admin.module.css";
 
 export interface Column<T> {
@@ -151,6 +152,39 @@ export function Field({
         hint && <span className="soft">{hint}</span>
       )}
     </label>
+  );
+}
+
+/** A day with its time. `fine` takes the sentence at the field away again. */
+export function TimeField({
+  name,
+  label,
+  hint,
+  value,
+  wrong,
+  fine,
+}: {
+  name: string;
+  label: string;
+  hint: string;
+  value?: string | null;
+  wrong: Wrong;
+  fine: (name: string) => void;
+}) {
+  const t = useTranslations("admin");
+  return (
+    <Field label={label} hint={hint} wrong={wrong[name] && t(wrong[name])}>
+      <input
+        className="field"
+        name={name}
+        type="datetime-local"
+        defaultValue={toLocalField(value)}
+        aria-invalid={!!wrong[name]}
+        onChange={() => fine(name)}
+        // the browser says nothing when a date without a time is emptied again
+        onBlur={(e) => wrong[name] && !e.currentTarget.validity.badInput && fine(name)}
+      />
+    </Field>
   );
 }
 

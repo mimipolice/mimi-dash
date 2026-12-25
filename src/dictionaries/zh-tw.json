@@ -229,6 +229,7 @@
     "removeNote": "刪掉就回不來了。",
     "required": "這格要填",
     "wholeNumber": "要填大於 0 的整數",
+    "dateAndTime": "日期和時間都要填",
     "title": "標題",
     "severity": "重要性",
     "none": "沒有"

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { bannerBody, couponBody, couponWrong, unreadIn } from "../src/lib/admin-forms.ts";
+import { bannerBody, bannerWrong, couponBody, couponWrong, unreadIn } from "../src/lib/admin-forms.ts";
 import { parseAdmins } from "../src/lib/admins.ts";
 import { lookThrough, project } from "../src/lib/camera.ts";
 import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, placeNames, tierOf } from "../src/lib/deck.ts";
@@ -184,6 +184,20 @@ test("only an empty limit means any number of times", () => {
   for (const usage_limit of ["0", "-5", "1.5", "x"]) assert.deepEqual(couponWrong(form({ ...code, usage_limit }), asTyped()), { usage_limit: "wholeNumber" }, usage_limit);
   assert.deepEqual(couponWrong(form({}), asTyped()), { code: "required", reward_amount: "required" });
   assert.deepEqual(couponWrong(form({ code: "CATS" }), asTyped("reward_amount")), { reward_amount: "wholeNumber" });
+});
+
+test("only an empty time means none: a date alone is refused", () => {
+  const time = "2026-12-31T10:00";
+  const code = { code: "CATS", reward_amount: "100" };
+  for (const expires_at of ["", time]) assert.deepEqual(couponWrong(form({ ...code, expires_at }), asTyped()), {});
+  assert.deepEqual(couponWrong(form(code), asTyped("expires_at")), { expires_at: "dateAndTime" });
+  // a browser without such a field sends what was typed
+  assert.deepEqual(couponWrong(form({ ...code, expires_at: "tomorrow" }), asTyped()), { expires_at: "dateAndTime" });
+
+  assert.deepEqual(bannerWrong(form({ title: "A" }), asTyped()), {});
+  assert.deepEqual(bannerWrong(form({ title: "A", display_from: time, display_until: time }), asTyped()), {});
+  for (const field of ["display_from", "display_until"]) assert.deepEqual(bannerWrong(form({ title: "A" }), asTyped(field)), { [field]: "dateAndTime" });
+  assert.deepEqual(bannerWrong(form({ title: " " }), asTyped("display_until")), { title: "required", display_until: "dateAndTime" });
 });
 
 test("what the form of a banner sends: empty times and the short line, new and existing", () => {
