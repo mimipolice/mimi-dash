@@ -68,8 +68,9 @@
   font-size: 20px;
 }
 
+/* a digit with its share of the gaps is at most 0.87em wide */
 .result {
-  font-size: clamp(56px, 13vw, 208px);
+  font-size: min(max(56px, 13vw), 208px, (100vw - 2 * var(--pad)) / (var(--digits-shown) * 0.87));
   font-weight: 600;
   line-height: 1;
   letter-spacing: var(--digits);

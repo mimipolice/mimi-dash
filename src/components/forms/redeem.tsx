@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { Num } from "@/components/number";
 import { formatNumber } from "@/lib/format";
+import { Result } from "./result";
 import css from "./forms.module.css";
 
 interface Answer {
@@ -51,7 +51,8 @@ export function Redeem() {
         setWon({ amount, balance: user?.balance ?? null });
         setCode("");
       } else {
-        setTrouble(answer.message || (typeof answer.error === "string" ? answer.error : answer.error?.message) || t("failed"));
+        const said = answer.message || (typeof answer.error === "string" ? answer.error : answer.error?.message);
+        setTrouble((response.status < 500 && said) || t("failed"));
         field.current?.focus();
       }
     } catch {
@@ -65,9 +66,7 @@ export function Redeem() {
     return (
       <div className={css.form} role="status">
         <h1>{t("title")}</h1>
-        <p className={css.result}>
-          <Num value={won.amount} signed />
-        </p>
+        <Result value={won.amount} signed />
         <p style={{ fontSize: 20 }}>{won.balance === null ? c("droplets") : t("balance", { n: formatNumber(won.balance) })}</p>
         <div className="row">
           <button ref={again} type="button" className="glass" onClick={() => setWon(null)}>

@@ -6,6 +6,7 @@ import { Num } from "@/components/number";
 import { useLoad } from "@/hooks/use-load";
 import { formatNumber } from "@/lib/format";
 import { checkTransfer, groupAmount, readAmount, transferTrouble } from "@/lib/transfer";
+import { Result } from "./result";
 import css from "./forms.module.css";
 
 interface Details {
@@ -68,9 +69,7 @@ export function Transfer() {
     return (
       <div className={css.form} role="status">
         <h1>{t("received")}</h1>
-        <p className={css.result}>
-          <Num value={done.transfer_amount} />
-        </p>
+        <Result value={done.transfer_amount} />
         <dl className={css.rows}>
           <dt className="soft">{t("feePaid")}</dt>
           <dd>
