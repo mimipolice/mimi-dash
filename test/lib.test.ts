@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { bannerBody, couponBody } from "../src/lib/admin-forms.ts";
+import { bannerBody, couponBody, couponWrong, unreadIn } from "../src/lib/admin-forms.ts";
 import { parseAdmins } from "../src/lib/admins.ts";
 import { lookThrough, project } from "../src/lib/camera.ts";
 import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, placeNames, tierOf } from "../src/lib/deck.ts";
@@ -170,6 +170,20 @@ test("what the form of a code sends", () => {
   const open = JSON.parse(JSON.stringify(couponBody(form({ code: "CATS", reward_amount: "100" }), false)));
   assert.deepEqual(open, { code: "CATS", reward_amount: "100", is_active: false });
   assert.equal(couponState({ is_active: true, expires_at: null, usage_limit: null, actual_used_count: 400 }), "active");
+});
+
+/** A form as the browser gives it: what it cannot read is an empty text and badInput. */
+const asTyped = (...bad: string[]) => unreadIn({ elements: { namedItem: (k: string) => ({ validity: { badInput: bad.includes(k) } }) } } as unknown as HTMLFormElement);
+
+test("only an empty limit means any number of times", () => {
+  const code = { code: "CATS", reward_amount: "100" };
+  for (const usage_limit of ["", "1", "5", "1e2"]) assert.deepEqual(couponWrong(form({ ...code, usage_limit }), asTyped()), {}, usage_limit);
+  // 10e and 5- arrive as an empty text
+  assert.deepEqual(couponWrong(form(code), asTyped("usage_limit")), { usage_limit: "wholeNumber" });
+  // the backend stores 0 as no limit
+  for (const usage_limit of ["0", "-5", "1.5", "x"]) assert.deepEqual(couponWrong(form({ ...code, usage_limit }), asTyped()), { usage_limit: "wholeNumber" }, usage_limit);
+  assert.deepEqual(couponWrong(form({}), asTyped()), { code: "required", reward_amount: "required" });
+  assert.deepEqual(couponWrong(form({ code: "CATS" }), asTyped("reward_amount")), { reward_amount: "wholeNumber" });
 });
 
 test("what the form of a banner sends: empty times and the short line, new and existing", () => {

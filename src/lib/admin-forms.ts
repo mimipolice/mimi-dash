@@ -1,7 +1,30 @@
+import { isAmount } from "./input.ts";
 import { fromLocalField } from "./lists.ts";
 
 /** What the admin forms send. `text` reads one field of the form. */
 type Read = (field: string) => string;
+
+/** Fields that cannot be sent as they are, with the sentence for it under "admin". */
+export type Wrong = Partial<Record<string, "required" | "wholeNumber">>;
+
+/**
+ * Says whether something stands in a field that the browser cannot read, such as 10e in a number
+ * field. The text is empty then, as if nothing had been typed.
+ */
+export function unreadIn(form: HTMLFormElement) {
+  return (field: string) => (form.elements.namedItem(field) as HTMLInputElement).validity.badInput;
+}
+
+/** Only a limit that is really empty means any number of times. The backend takes 0 for that too. */
+export function couponWrong(text: Read, unread: ReturnType<typeof unreadIn>): Wrong {
+  const wrong: Wrong = {};
+  if (!text("code")) wrong.code = "required";
+  if (unread("reward_amount")) wrong.reward_amount = "wholeNumber";
+  else if (!text("reward_amount")) wrong.reward_amount = "required";
+  const limit = text("usage_limit");
+  if (unread("usage_limit") || (limit && !isAmount(Number(limit)))) wrong.usage_limit = "wholeNumber";
+  return wrong;
+}
 
 /** An empty limit is left out: the code can then be used any number of times. */
 export function couponBody(text: Read, active: boolean) {

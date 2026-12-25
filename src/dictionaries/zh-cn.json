@@ -228,6 +228,7 @@
     "removeAsk": "删除「{name}」？",
     "removeNote": "删掉就回不来了。",
     "required": "这格要填",
+    "wholeNumber": "要填大于 0 的整数",
     "title": "标题",
     "severity": "重要性",
     "none": "没有"

@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { AskDelete, Sheet } from "@/components/dialog";
 import { Id, Num } from "@/components/number";
-import { couponBody } from "@/lib/admin-forms";
+import { couponBody, couponWrong, unreadIn, type Wrong } from "@/lib/admin-forms";
 import {
   createCoupon,
   deleteCoupon,
@@ -196,7 +196,7 @@ function UsageChart({ coupons }: { coupons: Coupon[] }) {
 function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (saved: boolean) => void }) {
   const t = useTranslations("coupons");
   const a = useTranslations("admin");
-  const [wrong, setWrong] = useState<Record<string, boolean>>({});
+  const [wrong, setWrong] = useState<Wrong>({});
   const [busy, setBusy] = useState(false);
   const [trouble, setTrouble] = useState("");
 
@@ -204,9 +204,9 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
     e.preventDefault();
     const sent = new FormData(e.currentTarget);
     const text = (k: string) => String(sent.get(k) ?? "").trim();
-    const missing = Object.fromEntries(["code", "reward_amount"].filter((k) => !text(k)).map((k) => [k, true]));
-    setWrong(missing);
-    const first = Object.keys(missing)[0];
+    const found = couponWrong(text, unreadIn(e.currentTarget));
+    setWrong(found);
+    const first = Object.keys(found)[0];
     if (first) return (e.currentTarget.elements.namedItem(first) as HTMLElement).focus();
 
     const data = couponBody(text, sent.get("is_active") === "on");
@@ -222,8 +222,10 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
     }
   }
 
+  const fine = (name: string) => setWrong((w) => ({ ...w, [name]: undefined }));
+  const say = (name: string) => wrong[name] && a(wrong[name]);
   const field = (name: "code" | "reward_amount" | "usage_limit", label: string, type = "text", hint?: string) => (
-    <Field label={label} hint={hint} wrong={wrong[name] ? a("required") : undefined}>
+    <Field label={label} hint={hint} wrong={say(name)}>
       <input
         className="field"
         name={name}
@@ -234,7 +236,8 @@ function CouponForm({ coupon, onClose }: { coupon: Coupon | null; onClose: (save
         autoComplete="off"
         spellCheck={false}
         aria-invalid={!!wrong[name]}
-        onChange={() => setWrong((w) => ({ ...w, [name]: false }))}
+        // onChange stays silent from 10e to nothing: the value is "" both times
+        onInput={() => fine(name)}
       />
     </Field>
   );
