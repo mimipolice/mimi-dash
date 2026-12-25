@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { bannerBody, couponBody } from "../src/lib/admin-forms.ts";
 import { parseAdmins } from "../src/lib/admins.ts";
 import { lookThrough, project } from "../src/lib/camera.ts";
 import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, tierOf } from "../src/lib/deck.ts";
@@ -143,6 +144,24 @@ test("the state of a code", () => {
   assert.equal(couponState({ ...code, expires_at: "2026-12-24T00:00:01Z" }, now), "active");
   assert.equal(couponState({ ...code, actual_used_count: "10" }, now), "spent");
   assert.equal(couponState({ ...code, usage_limit: "0", actual_used_count: "10" }, now), "active");
+});
+
+const form = (fields: Record<string, string>) => (name: string) => fields[name] ?? "";
+
+test("what the form of a code sends", () => {
+  const all = { code: "CATS", reward_amount: "100", usage_limit: "5", expires_at: "2026-12-31T10:00" };
+  assert.deepEqual(couponBody(form(all), true), { code: "CATS", reward_amount: "100", usage_limit: "5", expires_at: fromLocalField(all.expires_at), is_active: true });
+  const open = JSON.parse(JSON.stringify(couponBody(form({ code: "CATS", reward_amount: "100" }), false)));
+  assert.deepEqual(open, { code: "CATS", reward_amount: "100", is_active: false });
+  assert.equal(couponState({ is_active: true, expires_at: null, usage_limit: null, actual_used_count: 400 }), "active");
+});
+
+test("what the form of a banner sends: empty times and the short line, new and existing", () => {
+  const sent = (existing: boolean, more = {}) => JSON.parse(JSON.stringify(bannerBody(form({ title: "A", short: "line", url: "", severity: "info", ...more }), existing)));
+  assert.deepEqual(sent(false), { title: "A", shortDescription: "line", url: "", severity: "info" });
+  assert.deepEqual(sent(true), { title: "A", short_description: "line", url: "", severity: "info", display_from: null, display_until: null });
+  const from = "2026-12-31T10:00";
+  for (const existing of [false, true]) assert.equal(sent(existing, { display_from: from }).display_from, fromLocalField(from));
 });
 
 test("time fields go there and back", () => {

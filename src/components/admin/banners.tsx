@@ -3,11 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { AskDelete, Sheet } from "@/components/dialog";
+import { bannerBody } from "@/lib/admin-forms";
 import type { Banner } from "@/lib/apiClient";
 import { createBanner, deleteBanner, fetchBanners, updateBanner } from "@/lib/api/banners";
 import { fetchRouteOptions } from "@/lib/api/routes";
 import { formatTime } from "@/lib/format";
-import { fromLocalField, toLocalField } from "@/lib/lists";
+import { toLocalField } from "@/lib/lists";
 import { AdminTable, Field, FormButtons, SeverityChoice, State, useNote, useRows } from "./parts";
 import css from "./admin.module.css";
 
@@ -111,15 +112,7 @@ function BannerForm({ banner, onClose }: { banner: Banner | null; onClose: (save
       setWrong(true);
       return (e.currentTarget.elements.namedItem("title") as HTMLElement).focus();
     }
-    // the backend reads the short line as shortDescription, the times with an underscore
-    const data = {
-      title: text("title"),
-      shortDescription: text("shortDescription"),
-      url: text("url"),
-      severity: text("severity"),
-      display_from: fromLocalField(text("display_from")),
-      display_until: fromLocalField(text("display_until")),
-    } as unknown as Partial<Banner>;
+    const data = bannerBody(text, !!banner);
     setBusy(true);
     setTrouble("");
     try {
@@ -139,7 +132,7 @@ function BannerForm({ banner, onClose }: { banner: Banner | null; onClose: (save
           <input className="field" name="title" defaultValue={banner?.title} aria-invalid={wrong} onChange={() => setWrong(false)} autoComplete="off" />
         </Field>
         <Field label={t("short")}>
-          <input className="field" name="shortDescription" defaultValue={banner?.short_description ?? ""} autoComplete="off" />
+          <input className="field" name="short" defaultValue={banner?.short_description ?? ""} autoComplete="off" />
         </Field>
         <Field label={t("url")}>
           <input className="field" name="url" list="routes" defaultValue={banner?.url ?? ""} autoComplete="off" />

@@ -8,7 +8,7 @@ export async function fetchBanners(): Promise<Banner[]> {
   return (await handleApiResponse(response)) ?? [];
 }
 
-export async function createBanner(data: Partial<Banner>): Promise<Banner> {
+export async function createBanner(data: object): Promise<Banner> {
   const response = await fetch("/api/admin/banners", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -19,7 +19,7 @@ export async function createBanner(data: Partial<Banner>): Promise<Banner> {
 
 export async function updateBanner(
   id: string,
-  data: Partial<Banner>
+  data: object
 ): Promise<Banner> {
   const response = await fetch(`/api/admin/banners/${id}`, {
     method: "PUT",
