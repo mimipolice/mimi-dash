@@ -53,6 +53,37 @@ export function fitCounts(counts: number[], max = MAX_CARDS): number[] {
   return counts.map((c) => (c > 0 ? Math.max(1, Math.floor((c / total) * max)) : 0));
 }
 
+export interface Name {
+  text: string;
+  /** the middle of the name and its lower edge, in pixels */
+  x: number;
+  y: number;
+}
+
+/** the lower edge of the menu that stands over the deck */
+const MENU = 80;
+
+/**
+ * Which names of groups have room over the deck, the rarest first. One that would stick out at the
+ * side moves inside; one that runs into the words or into a rarer one is left out. A few lone names
+ * look like a mistake, so with fewer than three there are none: the list below has them all.
+ */
+export function placeNames(
+  names: Name[],
+  box: { width: number; right: number; bottom: number }
+): Name[] {
+  const kept: (Name & { half: number })[] = [];
+  for (const { text, x: middle, y } of names) {
+    const half = text.length * 5.6 + 6;
+    if (middle < -half || middle > box.width + half || y < MENU) continue;
+    const x = Math.min(Math.max(middle, 12 + half), box.width - 12 - half);
+    if (x - half < box.right && y - 24 < box.bottom) continue;
+    if (kept.some((k) => Math.abs(k.x - x) < k.half + half && Math.abs(k.y - y) < 26)) continue;
+    kept.push({ text, x, y, half });
+  }
+  return kept.length < Math.min(3, names.length) ? [] : kept.map(({ text, x, y }) => ({ text, x, y }));
+}
+
 export function layDeck(rows: RarityCount[]): Deck {
   const kept = byRarity(rows).filter((r) => Number.isFinite(r.count) && r.count > 0);
   const total = kept.reduce((sum, r) => sum + Math.round(r.count), 0);

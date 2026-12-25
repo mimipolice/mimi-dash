@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { bannerBody, couponBody } from "../src/lib/admin-forms.ts";
 import { parseAdmins } from "../src/lib/admins.ts";
 import { lookThrough, project } from "../src/lib/camera.ts";
-import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, tierOf } from "../src/lib/deck.ts";
+import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, placeNames, tierOf } from "../src/lib/deck.ts";
 import { parseDiscordTimestamp } from "../src/lib/discord-timestamp.ts";
 import { findDocs, type DocumentMetadata } from "../src/lib/docs.ts";
 import { formatDay, formatNumber, formatShare, formatTime, idGroups, numberParts, toDate } from "../src/lib/format.ts";
@@ -97,6 +97,22 @@ test("the deck: nothing, odd values and very many cards", () => {
   assert.deepEqual(fitCounts([1, 0, 99], 10), [1, 0, 9]);
   assert.deepEqual(fitCounts([1, 2], 10), [1, 2]);
   assert.deepEqual(byRarity([{ rarity: "R" }, { rarity: "LR" }]).map((r) => r.rarity), ["LR", "R"]);
+});
+
+test("names over the deck: inside the window, none on top of another, no lone one", () => {
+  const box = { width: 1440, right: 300, bottom: 200 };
+  const name = (text: string, x: number, y = 500) => ({ text, x, y });
+  const texts = (names: ReturnType<typeof name>[], on = box) => placeNames(names, on).map((n) => n.text);
+  const all = [name("EX 5", 38), name("LR 13", 170), name("UR 41", 390)];
+  const placed = placeNames(all, box);
+  assert.deepEqual(placed.map((n) => n.text), ["EX 5", "LR 13", "UR 41"]);
+  assert.ok(placed[0].x - ("EX 5".length * 5.6 + 6) >= 12);
+  assert.equal(placed[1].x, 170);
+  assert.ok(placeNames([...all, name("C 865", 1436)], box)[3].x < 1440 - 12 - 30);
+  assert.deepEqual(texts([...all, name("SS 160", 400), name("SR 420", 200, 100), name("R 780", 2000)]), ["EX 5", "LR 13", "UR 41"]);
+  assert.deepEqual(texts([name("EX 5", 38), name("LR 13", 60), name("UR 41", 90)], { ...box, width: 390 }), []);
+  assert.deepEqual(texts([name("R 30", 38), name("C 61", 170)]), ["R 30", "C 61"]);
+  assert.deepEqual(texts([]), []);
 });
 
 test("the camera puts what it looks at in the middle", () => {

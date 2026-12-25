@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CARD_FIELDS, layDeck, type Deck, type RarityCount } from "@/lib/deck";
+import { CARD_FIELDS, layDeck, placeNames, type Deck, type RarityCount } from "@/lib/deck";
 import { lookThrough, project, type Vec3 } from "@/lib/camera";
 import { calm, mount, program, uniform, type Scene } from "@/lib/gl";
 import { formatNumber } from "@/lib/format";
@@ -161,28 +161,19 @@ export function CardDeck({
   const names = useMemo(() => {
     if (!box?.width) return [];
     const m = camera(box.width, box.height);
-    const free: { left: number; right: number; top: number }[] = [];
-    return deck.groups.flatMap((g) => {
+    const names = deck.groups.flatMap((g) => {
       const at = project(m, [(g.from + g.to) / 2, 88 + g.lift * 1.12 + 5, -31]);
-      if (!at) return [];
-      const text = `${g.rarity} ${formatNumber(g.count)}`;
-      const half = text.length * 5.6 + 6;
-      const x = at.x * box.width;
-      const y = at.y * box.height;
-      if (x - half < 12 || x + half > box.width - 12 || y < 30) return [];
-      if (x - half < box.right && y - 24 < box.bottom) return [];
-      if (free.some((f) => x - half < f.right && x + half > f.left && Math.abs(f.top - y) < 26)) return [];
-      free.push({ left: x - half, right: x + half, top: y });
-      // a new deck brings its names with it, a new window size only moves them
-      return [{ key: `${g.rarity} ${deck.cards.length}`, text, x, y }];
+      return at ? [{ text: `${g.rarity} ${formatNumber(g.count)}`, x: at.x * box.width, y: at.y * box.height }] : [];
     });
+    return placeNames(names, box);
   }, [box, deck]);
 
   return (
     <div className={css.deck} role="img" aria-label={label}>
       <canvas ref={canvas} />
       {names.map((n) => (
-        <span key={n.key} className={css.tag} style={{ left: n.x, top: n.y }}>
+        // a new deck brings its names with it, a new window size only moves them
+        <span key={`${n.text} ${deck.cards.length}`} className={css.tag} style={{ left: n.x, top: n.y }}>
           {n.text}
         </span>
       ))}

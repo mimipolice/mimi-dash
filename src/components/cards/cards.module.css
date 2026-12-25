@@ -82,14 +82,24 @@ select.pick {
   flex-direction: column;
   align-items: flex-end;
   gap: 28px;
+  width: 340px;
 }
 
 .recent {
   display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 28px;
-  line-height: 40px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 28px;
+  width: 100%;
   color: rgb(255 255 255 / 0.76);
+}
+
+/* the whole text stands in the history below */
+.recent li > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .recent li {
@@ -163,6 +173,14 @@ select.pick {
   vertical-align: baseline;
 }
 
+.history td:first-child {
+  white-space: nowrap;
+}
+
+.history td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
 .history td:nth-child(n + 3) {
   width: 8em;
   text-align: right;
@@ -221,11 +239,8 @@ select.pick {
     right: auto;
     bottom: auto;
     align-items: stretch;
+    width: auto;
     padding: 0 var(--pad) 28px;
-  }
-
-  .recent {
-    line-height: 34px;
   }
 
   .side :global(.row) > * {
@@ -249,7 +264,8 @@ select.pick {
 
   .history tr {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 20px;
     margin-bottom: 14px;
   }
 
