@@ -40,6 +40,7 @@ export function MyCards({ userId, children }: { userId: string; children?: React
   const pools = useTranslations("pools");
   const moods = useTranslations("moods");
   const [pool, setPool] = useState("");
+  const [known, setKnown] = useState<string[]>([]);
   const words = useRef<HTMLDivElement>(null);
 
   const user = useLoad<UserInfo>("/api/userinfo");
@@ -50,6 +51,8 @@ export function MyCards({ userId, children }: { userId: string; children?: React
   );
 
   const s = stats.data;
+  // the answer for one pool names only that pool: the menu keeps the longest list
+  if (s && s.pool_distribution.length > known.length) setKnown(s.pool_distribution.map((p) => p.pool_key));
   const rows = useMemo(() => (s ? byRarity(s.rarity_distribution) : NONE), [s]);
   const drawn = s?.basic_stats.total_draws ?? 0;
   const poolName = (key: string) => (pools.has(key) ? pools(key) : key);
@@ -82,22 +85,22 @@ export function MyCards({ userId, children }: { userId: string; children?: React
           )}
 
           <div ref={words} className={css.luck}>
+            {known.length > 0 && (
+              <select className={`plain ${css.pick}`} aria-label={t("pool")} value={pool} onChange={(e) => setPool(e.target.value)}>
+                <option value="">{t("allPools")}</option>
+                {known.map((key) => (
+                  <option key={key} value={key}>
+                    {poolName(key)}
+                  </option>
+                ))}
+              </select>
+            )}
             {stats.failed ? (
               // one line is enough when nothing could be read
               !user.failed && <Again onClick={stats.again} />
             ) : (
               s && (
                 <>
-                  {(s.pool_distribution.length > 0 || pool) && (
-                    <select className={`plain ${css.pick}`} aria-label={t("pool")} value={pool} onChange={(e) => setPool(e.target.value)}>
-                      <option value="">{t("allPools")}</option>
-                      {s.pool_distribution.map((p) => (
-                        <option key={p.pool_key} value={p.pool_key}>
-                          {poolName(p.pool_key)}
-                        </option>
-                      ))}
-                    </select>
-                  )}
                   {drawn > 0 ? (
                     <>
                       <p className="strong">{t("drew", { n: formatNumber(drawn) })}</p>
@@ -169,7 +172,7 @@ export function MyCards({ userId, children }: { userId: string; children?: React
               <p>{t("luckIndex", { n: formatNumber(s.luck_analysis.luck_index) })}</p>
               {s.server_comparison && (
                 <>
-                  <p>{t("myRate", { p: formatNumber(s.server_comparison.user_top_tier_rate) + "%" })}</p>
+                  <p>{t("myRate", { p: formatNumber(s.server_comparison.user_top_tier_rate, 3) + "%" })}</p>
                   <p>
                     {s.server_comparison.rate_diff_percentage === 0
                       ? t("same")

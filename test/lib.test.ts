@@ -36,6 +36,8 @@ test("numbers and shares inside a sentence", () => {
   assert.equal(formatNumber(1284), "1\u00a0284");
   assert.equal(formatNumber(-1284.129), "−1\u00a0284.13");
   assert.equal(formatNumber(23.84, 1), "23.8");
+  assert.equal(formatNumber(0.055, 3), "0.055");
+  assert.equal(formatNumber(0.004, 3), "0.004");
   assert.equal(formatShare(0.0101), "1.01%");
   assert.equal(formatShare(0), "0%");
   assert.equal(formatShare(1, 1), "100%");
