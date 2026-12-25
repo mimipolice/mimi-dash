@@ -49,7 +49,7 @@ export function NewsAdmin() {
             name: t("date"),
             cell: (n) => {
               const day = formatDay(n.published_at, locale);
-              return isPublic(n) ? <span className="soft">{day}</span> : t("later", { date: day });
+              return isPublic(n) ? <span className={`${css.day} soft`}>{day}</span> : t("later", { date: day });
             },
           },
           { key: "view_count", name: t("views"), right: true, cell: (n) => <Num value={n.view_count} /> },

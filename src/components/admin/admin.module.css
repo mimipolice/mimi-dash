@@ -102,6 +102,10 @@
   }
 }
 
+.day {
+  white-space: nowrap;
+}
+
 .copied {
   margin-left: 14px;
   white-space: nowrap;

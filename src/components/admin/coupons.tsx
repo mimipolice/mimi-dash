@@ -100,8 +100,8 @@ export function CouponsAdmin() {
           { key: "actual_used_count", name: t("usedOf"), right: true, cell: (c) => <Num value={c.actual_used_count} /> },
           { key: "usage_limit", name: t("limit"), right: true, cell: (c) => (Number(c.usage_limit) > 0 ? <Num value={c.usage_limit!} /> : t("unlimited")) },
           { key: "expires_at", name: t("expires"), cell: (c) => (c.expires_at ? formatTime(c.expires_at, locale) : t("never")) },
-          { key: "created_at", name: t("created"), cell: (c) => <span className="soft">{formatDay(c.created_at, locale)}</span> },
-          { key: "updated_at", name: t("updated"), cell: (c) => <span className="soft">{formatDay(c.updated_at, locale)}</span> },
+          { key: "created_at", name: t("created"), cell: (c) => <span className={`${css.day} soft`}>{formatDay(c.created_at, locale)}</span> },
+          { key: "updated_at", name: t("updated"), cell: (c) => <span className={`${css.day} soft`}>{formatDay(c.updated_at, locale)}</span> },
         ]}
         actions={(c) => (
           <>
