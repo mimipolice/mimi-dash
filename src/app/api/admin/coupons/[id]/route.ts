@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
+import { notFound } from "@/lib/answers";
 import { checkAdmin } from "@/lib/auth-utils";
+import { isCouponId } from "@/lib/input";
 
-export async function DELETE(req: NextRequest, { params }: any) {
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isCouponId(id)) return notFound("Coupon");
 
   try {
-    const id = params.id;
     const response = await fetch(
       `${process.env.BACKEND_API_URL}/api/admin/coupons/${id}`,
       {

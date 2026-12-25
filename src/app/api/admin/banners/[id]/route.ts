@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { notFound } from "@/lib/answers";
 import { checkAdmin } from "@/lib/auth-utils";
+import { isBannerId } from "@/lib/input";
 
 export async function GET(
   req: NextRequest,
@@ -7,10 +9,12 @@ export async function GET(
 ) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isBannerId(id)) return notFound("Banner");
 
   try {
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/banners/${(await params).id}`,
+      `${process.env.BACKEND_API_URL}/api/admin/banners/${id}`,
       {
         headers: {
           Authorization: `Bearer ${process.env.BACKEND_API_KEY!}`,
@@ -37,11 +41,13 @@ export async function PUT(
 ) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isBannerId(id)) return notFound("Banner");
 
   try {
     const body = await req.json();
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/banners/${(await params).id}`,
+      `${process.env.BACKEND_API_URL}/api/admin/banners/${id}`,
       {
         method: "PUT",
         headers: {
@@ -71,10 +77,12 @@ export async function DELETE(
 ) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isBannerId(id)) return notFound("Banner");
 
   try {
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/banners/${(await params).id}`,
+      `${process.env.BACKEND_API_URL}/api/admin/banners/${id}`,
       {
         method: "DELETE",
         headers: {

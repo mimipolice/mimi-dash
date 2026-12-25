@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { notFound } from "@/lib/answers";
 import { checkAdmin } from "@/lib/auth-utils";
+import { isAnnouncementId } from "@/lib/input";
 
 export async function GET(
   req: NextRequest,
@@ -7,14 +9,12 @@ export async function GET(
 ) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isAnnouncementId(id)) return notFound("Announcement");
 
   try {
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/announcements/${
-        (
-          await params
-        ).id
-      }`,
+      `${process.env.BACKEND_API_URL}/api/admin/announcements/${id}`,
       {
         headers: {
           Authorization: `Bearer ${process.env.BACKEND_API_KEY!}`,
@@ -41,15 +41,13 @@ export async function PUT(
 ) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isAnnouncementId(id)) return notFound("Announcement");
 
   try {
     const body = await req.json();
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/announcements/${
-        (
-          await params
-        ).id
-      }`,
+      `${process.env.BACKEND_API_URL}/api/admin/announcements/${id}`,
       {
         method: "PUT",
         headers: {
@@ -79,14 +77,12 @@ export async function DELETE(
 ) {
   const unauthorizedResponse = await checkAdmin();
   if (unauthorizedResponse) return unauthorizedResponse;
+  const { id } = await params;
+  if (!isAnnouncementId(id)) return notFound("Announcement");
 
   try {
     const response = await fetch(
-      `${process.env.BACKEND_API_URL}/api/admin/announcements/${
-        (
-          await params
-        ).id
-      }`,
+      `${process.env.BACKEND_API_URL}/api/admin/announcements/${id}`,
       {
         method: "DELETE",
         headers: {
