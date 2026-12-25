@@ -13,7 +13,7 @@
   },
   "nav": {
     "home": "首頁",
-    "cards": "我的牌",
+    "cards": "我的卡片",
     "redeem": "兌換代碼",
     "transfer": "轉帳",
     "announcements": "公告",
@@ -42,7 +42,7 @@
     "reviews": "客戶評價",
     "meow": "快點喵喵叫！",
     "footer": "MimiDLC 致力於提供最可愛的機器人體驗",
-    "old": "舊版界面",
+    "old": "舊版介面",
     "source": "Lolidactyl 原始碼",
     "rights": "保留所有權利"
   },
@@ -171,8 +171,8 @@
       "suggestion": "請聯繫管理員以獲得進一步協助。"
     },
     "configuration": {
-      "title": "配置錯誤",
-      "description": "服務配置出現問題。",
+      "title": "設定錯誤",
+      "description": "服務設定有問題。",
       "suggestion": "請稍後再試或聯繫技術支援。"
     },
     "verification": {
