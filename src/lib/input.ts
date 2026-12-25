@@ -18,3 +18,11 @@ export function isAmount(value: unknown): value is number {
 export function isAnnouncementId(value: string): boolean {
   return /^[1-9]\d{0,14}$/.test(value);
 }
+
+/** Codes are numbered the way announcements are. */
+export const isCouponId = isAnnouncementId;
+
+/** Banners have a UUID. */
+export function isBannerId(value: string): boolean {
+  return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
+}

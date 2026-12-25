@@ -7,7 +7,7 @@ import { parseDiscordTimestamp } from "../src/lib/discord-timestamp.ts";
 import { findDocs, type DocumentMetadata } from "../src/lib/docs.ts";
 import { formatDay, formatNumber, formatShare, formatTime, idGroups, numberParts, toDate } from "../src/lib/format.ts";
 import { errorSummary } from "../src/lib/error-summary.ts";
-import { isAmount, isAnnouncementId, isDiscordId } from "../src/lib/input.ts";
+import { isAmount, isAnnouncementId, isBannerId, isDiscordId } from "../src/lib/input.ts";
 import { countByDay, couponState, fromLocalField, sortRows, toLocalField } from "../src/lib/lists.ts";
 import { pickLocale } from "../src/lib/locale.ts";
 import { publicNews } from "../src/lib/news.ts";
@@ -203,6 +203,12 @@ test("an amount is a whole number above zero", () => {
 test("the number of an announcement", () => {
   for (const id of ["1", "12", "999999999999999"]) assert.equal(isAnnouncementId(id), true, id);
   for (const id of ["", "0", "01", "-1", "1.5", "1e3", "abc", "12?x", "../12", "12/..", "%2e", "12\n", "1000000000000000"]) assert.equal(isAnnouncementId(id), false, JSON.stringify(id));
+});
+
+test("the id of a banner", () => {
+  const id = "3f0e6b1a-9a51-4d57-8f0e-2b1f3f3c0001";
+  for (const yes of [id, id.toUpperCase()]) assert.equal(isBannerId(yes), true, yes);
+  for (const no of ["", "1", "..", `${id}/..`, `${id}\n`, ` ${id}`, id.slice(1), id.replaceAll("-", "")]) assert.equal(isBannerId(no), false, JSON.stringify(no));
 });
 
 test("the log gets a summary without the request", () => {
