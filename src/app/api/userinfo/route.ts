@@ -38,6 +38,15 @@ export async function GET(request: NextRequest) {
     });
     return NextResponse.json(response.data);
   } catch (error) {
+    // someone who has not used the bot yet has no row in the backend: a balance of 0
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 404 &&
+      error.response.data?.message === "User not found"
+    ) {
+      return NextResponse.json({ balance: 0 });
+    }
+
     console.error("Error fetching user info:", errorSummary(error));
 
     if (axios.isAxiosError(error)) {

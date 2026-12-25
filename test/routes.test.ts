@@ -132,3 +132,16 @@ test("the login asks Discord only for the profile and drops the address in older
   assert.equal(to.host, "discord.com");
   assert.equal(to.searchParams.get("scope"), "identify");
 });
+
+test("someone the bot does not know yet has a balance of 0, a real failure stays one", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const { GET: userinfo } = await import("../src/app/api/userinfo/route.ts");
+  backend(404, { message: "User not found" });
+  const none = await userinfo(post({}));
+  assert.equal(none.status, 200);
+  assert.deepEqual(await none.json(), { balance: 0 });
+  for (const [status, message] of [[404, "Route GET:/api/userinfo not found"], [500, "Internal Server Error"]] as const) {
+    backend(status, { message });
+    assert.equal((await userinfo(post({}))).status, status);
+  }
+});
