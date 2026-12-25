@@ -10,18 +10,27 @@
   gap: 24px;
 }
 
+/* the user name gives way before the words need a second line */
 .words {
+  flex-shrink: 0;
+  max-width: calc(100% - 60px);
   display: flex;
   flex-wrap: wrap;
   column-gap: 32px;
 }
 
 .name {
+  min-width: 44px;
   max-width: 220px;
+  padding-right: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23b3b3b3' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right center;
+  anchor-name: --account;
+}
+
+.name span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  anchor-name: --account;
 }
 
 .menu {
@@ -40,6 +49,12 @@
 .menu > * {
   display: flex;
   width: 100%;
+}
+
+@supports not selector(:popover-open) {
+  .menu:not([data-open]) {
+    display: none;
+  }
 }
 
 /* directly under the name, also when a notice pushes the bar down */
@@ -70,14 +85,16 @@
 @media (max-width: 900px) {
   .bar {
     top: 14px;
+    gap: 12px;
   }
 
   .words {
-    column-gap: 22px;
+    max-width: calc(100% - 56px);
+    column-gap: clamp(12px, 8vw - 17px, 22px);
   }
 
   .name {
-    max-width: 96px;
+    max-width: 160px;
   }
 
   .spare {

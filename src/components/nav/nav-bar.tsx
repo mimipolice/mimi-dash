@@ -17,15 +17,20 @@ export function NavBar({ user }: { user: NavUser | null }) {
   const t = useTranslations("nav");
   const path = usePathname();
   const menu = useRef<HTMLDivElement>(null);
+  // only for browsers without popovers (Safari before 17): there the button opens the menu itself
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => menu.current?.hidePopover(), [path]);
+  useEffect(() => {
+    menu.current?.hidePopover?.();
+    setOpen(false);
+  }, [path]);
 
   const own = [
     { href: "/dashboard", text: t("cards"), on: path === "/dashboard" },
     { href: "/dashboard/droplets/coupons", text: t("redeem"), on: path === "/dashboard/droplets/coupons" },
     { href: "/dashboard/droplets/transfer", text: t("transfer"), on: path === "/dashboard/droplets/transfer" },
   ];
-  const open = [
+  const all = [
     { href: "/announcements", text: t("announcements"), on: path.startsWith("/announcements") },
     { href: "/docs", text: t("docs"), on: path.startsWith("/docs") },
     ...(user?.admin
@@ -44,23 +49,29 @@ export function NavBar({ user }: { user: NavUser | null }) {
         {user ? (
           <>
             {own.map((l) => word(l))}
-            {open.map((l) => word(l, css.spare))}
+            {all.map((l) => word(l, css.spare))}
           </>
         ) : (
           <>
             {path !== "/" && word({ href: "/", text: t("home"), on: false })}
-            {open.map((l) => word(l))}
+            {all.map((l) => word(l))}
             {word({ href: "/dashboard", text: t("login"), on: path === "/auth/login" })}
           </>
         )}
       </nav>
       {user && (
         <>
-          <button className={`word ${css.name}`} popoverTarget="account" type="button">
-            {user.name}
+          <button
+            className={`word ${css.name}`}
+            popoverTarget="account"
+            type="button"
+            onClick={() => menu.current && !menu.current.showPopover && setOpen(!open)}
+          >
+            <span>{user.name}</span>
           </button>
-          <div ref={menu} id="account" popover="auto" className={css.menu}>
-            <div className={css.more}>{open.map((l) => word(l))}</div>
+          <div ref={menu} id="account" popover="auto" data-open={open || undefined} className={css.menu}>
+            {path !== "/" && word({ href: "/", text: t("home"), on: false })}
+            <div className={css.more}>{all.map((l) => word(l))}</div>
             <CopyId id={user.id} />
             <a className="word" href="/go/panel" target="_blank" rel="noopener">
               {t("support")}
