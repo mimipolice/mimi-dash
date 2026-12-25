@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { backendAnswer } from "@/lib/answers";
 import { isAmount, isDiscordId } from "@/lib/input";
 
 export async function POST(request: NextRequest) {
@@ -97,7 +98,7 @@ export async function POST(request: NextRequest) {
         }
       });
 
-      return NextResponse.json(error.response.data, {
+      return NextResponse.json(backendAnswer(error.response.data), {
         status: error.response.status,
         headers,
       });

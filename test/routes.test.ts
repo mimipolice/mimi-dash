@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import * as nodeModule from "node:module";
 import { beforeEach, test } from "node:test";
+import axios from "axios";
 
 type Resolve = (specifier: string, context: object, next: (specifier: string, context: object) => object) => object;
 const { registerHooks } = nodeModule as unknown as { registerHooks: (hooks: { resolve: Resolve }) => void };
@@ -64,4 +65,44 @@ test("admin routes ask the backend only about a real id", async () => {
     world.session = { user: { id: ADMIN } };
     assert.deepEqual(asked, []);
   }
+});
+
+/** The backend, as axios sees it. */
+function backend(status: number, data: unknown) {
+  axios.defaults.adapter = async (config) => {
+    const response = { status, statusText: "", data, headers: {}, config, request: {} };
+    if (status < 400) return response as never;
+    throw new axios.AxiosError(`Request failed with status code ${status}`, "ERR_BAD_RESPONSE", config, {}, response as never);
+  };
+}
+
+const post = (body: object) => new Request("http://site.invalid/", { method: "POST", body: JSON.stringify(body) }) as never;
+const PAGE = "<html><body>gateway at backend.invalid:3001</body></html>";
+
+test("only the backend's own answers go to the reader", async (t) => {
+  const log = t.mock.method(console, "error", () => {});
+  const { POST: transfer } = await import("../src/app/api/transfer/route.ts");
+  const { POST: redeem } = await import("../src/app/api/redeem/route.ts");
+  const { GET: userinfo } = await import("../src/app/api/userinfo/route.ts");
+  const sent = { to: "900000000000000002", coins: 5 };
+  backend(502, PAGE);
+  for (const response of [await transfer(post(sent)), await redeem(post({ code: "A" })), await userinfo(post({}))]) {
+    assert.equal(response.status, 502);
+    assert.doesNotMatch(await response.text(), /gateway|backend\.invalid/);
+  }
+  backend(400, { message: "Coupon has expired" });
+  assert.deepEqual(await (await redeem(post({ code: "A" }))).json(), { message: "Coupon has expired" });
+  assert.deepEqual(await (await transfer(post(sent))).json(), { message: "Coupon has expired" });
+  assert.doesNotMatch(JSON.stringify(log.mock.calls.map((c) => c.arguments)), /invented|gateway/);
+});
+
+test("redeeming leaves neither the code nor the reader in the log", async (t) => {
+  const lines: unknown[] = [];
+  for (const level of ["log", "info", "warn", "error"] as const) t.mock.method(console, level, (...all: unknown[]) => lines.push(all));
+  const { POST: redeem } = await import("../src/app/api/redeem/route.ts");
+  backend(200, { message: "ok", reward_amount: 5 });
+  assert.equal((await redeem(post({ code: "SECRET-CODE" }))).status, 200);
+  backend(404, { message: "Coupon not found" });
+  assert.equal((await redeem(post({ code: "SECRET-CODE" }))).status, 404);
+  assert.doesNotMatch(JSON.stringify(lines), new RegExp(`SECRET-CODE|${ADMIN}|invented`));
 });

@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
+import { backendAnswer } from "@/lib/answers";
 import { errorSummary } from "@/lib/error-summary";
 
 export async function POST(request: NextRequest) {
@@ -25,8 +26,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const safeCode = JSON.stringify(code);
-    console.log(`Redeeming code ${safeCode} for user '${id}'`);
     const apiKey = process.env.BACKEND_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
@@ -87,10 +86,7 @@ export async function POST(request: NextRequest) {
     if (axios.isAxiosError(error)) {
       // The backend responded with a non-2xx status code.
       const status = error.response?.status || 500;
-      const data = error.response?.data || {
-        error: "An unknown error occurred",
-      };
-      return NextResponse.json(data, { status });
+      return NextResponse.json(backendAnswer(error.response?.data), { status });
     }
 
     // Catch-all for non-Axios errors.

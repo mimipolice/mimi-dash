@@ -42,12 +42,8 @@ export async function GET(request: NextRequest) {
 
     if (axios.isAxiosError(error)) {
       const status = error.response?.status || 500;
-      const message = error.response?.data?.message || "No answer";
       return NextResponse.json(
-        {
-          error: `External API error: ${message}`,
-          res: error.response?.data,
-        },
+        { error: "Failed to fetch user info" },
         { status }
       );
     }
