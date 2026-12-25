@@ -1,3 +1,5 @@
+import { parseAdmins } from "./lib/admins.ts";
+
 /** The picture on the card of the front page. One file and this entry are all there is to change. */
 export interface CardPicture {
   src: string;
@@ -59,36 +61,7 @@ const appConfig = {
       isActive: true,
     },
   ],
-  admins: (() => {
-    const adminsEnv = process.env.ADMINS;
-    if (!adminsEnv) {
-      return [];
-    }
-    try {
-      const parsedAdmins = adminsEnv
-        .split(",")
-        .map((adminString) => {
-          const parts = adminString.split(":");
-          const id = parts[0]?.trim();
-          const email = parts[1]?.trim();
-          if (!id || !email) {
-            return null;
-          }
-          return { id, email };
-        })
-        .filter(
-          (admin): admin is { id: string; email: string } => admin !== null
-        );
-      return parsedAdmins;
-    } catch (e) {
-      console.warn(
-        `[WARN] Could not parse ADMINS environment variable. Please ensure it is in the format "id1:email1,id2:email2". Falling back to an empty array.`,
-        `Value: "${adminsEnv}"`,
-        `Error: ${(e as Error).message}`
-      );
-      return [];
-    }
-  })(),
+  admins: parseAdmins(process.env.ADMINS),
   botInviteLinks: {
     mimiDLC:
       "https://discord.com/oauth2/authorize?client_id=1393808249035165706",

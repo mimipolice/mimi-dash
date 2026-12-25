@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { parseAdmins } from "../src/lib/admins.ts";
 import { lookThrough, project } from "../src/lib/camera.ts";
 import { byRarity, CARD_FIELDS, fitCounts, layDeck, MAX_CARDS, tierOf } from "../src/lib/deck.ts";
 import { parseDiscordTimestamp } from "../src/lib/discord-timestamp.ts";
@@ -209,6 +210,13 @@ test("the id of a banner", () => {
   const id = "3f0e6b1a-9a51-4d57-8f0e-2b1f3f3c0001";
   for (const yes of [id, id.toUpperCase()]) assert.equal(isBannerId(yes), true, yes);
   for (const no of ["", "1", "..", `${id}/..`, `${id}\n`, ` ${id}`, id.slice(1), id.replaceAll("-", "")]) assert.equal(isBannerId(no), false, JSON.stringify(no));
+});
+
+test("admins: only the ID counts", () => {
+  const ids = (value?: string) => parseAdmins(value).map((admin) => admin.id);
+  assert.deepEqual(ids("900000000000000001,900000000000000002"), ["900000000000000001", "900000000000000002"]);
+  assert.deepEqual(ids(" 900000000000000001 : someone@example.invalid , 900000000000000002"), ["900000000000000001", "900000000000000002"]);
+  for (const none of [undefined, "", ",", " , :x"]) assert.deepEqual(ids(none), []);
 });
 
 test("the log gets a summary without the request", () => {
