@@ -1,7 +1,8 @@
-/** ADMINS: Discord IDs with commas between them. What stands after a colon in older settings is ignored. */
+/** ADMINS: `id:name` with commas between them. The name is a note for people; an entry without one does not count. */
 export function parseAdmins(value: string | undefined): { id: string }[] {
   return (value ?? "")
     .split(",")
-    .map((entry) => ({ id: entry.split(":")[0].trim() }))
-    .filter((admin) => admin.id);
+    .map((entry) => entry.split(":").map((part) => part.trim()))
+    .filter(([id, name]) => id && name)
+    .map(([id]) => ({ id }));
 }

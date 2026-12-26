@@ -295,11 +295,11 @@ test("the id of a banner", () => {
   for (const no of ["", "1", "..", `${id}/..`, `${id}\n`, ` ${id}`, id.slice(1), id.replaceAll("-", "")]) assert.equal(isBannerId(no), false, JSON.stringify(no));
 });
 
-test("admins: only the ID counts", () => {
+test("admins: an entry needs its ID and its name", () => {
   const ids = (value?: string) => parseAdmins(value).map((admin) => admin.id);
-  assert.deepEqual(ids("900000000000000001,900000000000000002"), ["900000000000000001", "900000000000000002"]);
-  assert.deepEqual(ids(" 900000000000000001 : someone@example.invalid , 900000000000000002"), ["900000000000000001", "900000000000000002"]);
-  for (const none of [undefined, "", ",", " , :x"]) assert.deepEqual(ids(none), []);
+  assert.deepEqual(ids("900000000000000001:first,900000000000000002:second"), ["900000000000000001", "900000000000000002"]);
+  assert.deepEqual(ids(" 900000000000000001 : someone@example.invalid , 900000000000000002"), ["900000000000000001"]);
+  for (const none of [undefined, "", ",", " , :x", "900000000000000001", "900000000000000001:", "900000000000000001: "]) assert.deepEqual(ids(none), []);
 });
 
 test("the log gets a summary without the request", () => {
